@@ -23,40 +23,217 @@
 .finland-weather-credit{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #eef1ed;padding-top:7px;margin-top:8px;color:#6c746f;font-size:12px}
 .finland-weather-credit a{color:#5a786a;text-decoration:none}
 .finland-weather-credit a:hover{text-decoration:underline}
-.finland-regional-weather{margin:-12px 0 22px;border:1px solid var(--line,#e4eae4);border-radius:14px;background:#fff;overflow:hidden}
-.finland-regional-weather>summary{display:flex;align-items:center;gap:12px;padding:11px 14px;cursor:pointer;list-style:none}
-.finland-regional-weather>summary::-webkit-details-marker{display:none}
-.finland-regional-weather>summary:focus-visible{outline:3px solid #96bba1;outline-offset:-3px}
-.finland-regional-weather>summary>span:first-child{display:flex;min-width:0;flex:1;flex-direction:column;gap:2px}
-.finland-regional-weather>summary strong{color:#365a43;font-size:12px}
-.finland-regional-weather>summary small{color:#69726b;font-size:12px}
-.finland-regional-weather-summary-status{color:#67726a;font-size:12px;white-space:nowrap}
-.finland-regional-weather-chevron{color:#62806a;font-size:16px;transition:transform .16s}
-.finland-regional-weather[open] .finland-regional-weather-chevron{transform:rotate(180deg)}
-.finland-regional-weather[open]>summary{border-bottom:1px solid #edf1eb;background:#fbfcf9}
-#finland-regional-weather-panel{padding:10px 12px 12px}
-.finland-regional-weather-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:9px}
-.finland-regional-weather-intro p{max-width:690px;margin:0;color:#6a756c;font-size:12px;line-height:1.5}
-.finland-regional-weather-intro [role=status]{color:#5d7865;font-size:12px;text-align:right}
-.finland-regional-weather-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
-.finland-regional-weather-city{display:flex;min-width:0;min-height:78px;flex-direction:column;justify-content:space-between;gap:5px;padding:8px 9px;border:1px solid #e6ece5;border-radius:10px;background:#fff;color:#45634d;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
-.finland-regional-weather-city:hover:not(:disabled){transform:translateY(-1px);border-color:#b9cfb9;background:#f8fbf7}
-.finland-regional-weather-city:focus-visible{outline:3px solid #96bba1;outline-offset:2px}
-.finland-regional-weather-city.is-selected{border-color:#95b395;background:#edf5ec;box-shadow:inset 0 0 0 1px rgba(112,155,115,.12)}
-.finland-regional-weather-city:disabled{cursor:default;opacity:.65}
-.finland-regional-weather-city-top,.finland-regional-weather-city-bottom{display:flex;min-width:0;align-items:center;justify-content:space-between;gap:5px}
-.finland-regional-weather-city-top strong{overflow:hidden;color:#3e5c46;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
-.finland-regional-weather-city-top>span{font-size:15px}
-.finland-regional-weather-city>small{overflow:hidden;color:#636d66;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
-.finland-regional-weather-city-bottom b{color:#254c3b;font:750 16px/1 var(--heading,Inter,sans-serif)}
-.finland-regional-weather-city-bottom>span{overflow:hidden;color:#616d65;font-size:12px;text-align:right;text-overflow:ellipsis;white-space:nowrap}
-.finland-regional-weather-city-bottom{flex-wrap:wrap}
-.finland-regional-weather-city-bottom>span,.finland-regional-weather-city>.finland-observation-time{white-space:normal;overflow-wrap:anywhere}
-.finland-regional-weather-city>.finland-observation-time{padding-top:4px;border-top:1px solid #e6ece5}
-.finland-regional-weather-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;padding-top:8px;border-top:1px solid #edf1eb}
-.finland-regional-weather-footer small{color:#6b746d;font-size:12px}
-.finland-regional-weather-footer button{border:0;background:none;color:#557861;font-size:12px;font-weight:700;cursor:pointer}
-.finland-regional-weather-footer button:focus-visible{outline:2px solid #96bba1;outline-offset:2px}
+.finland-regional-weather {
+  --weather-ink: #173e35;
+  --weather-muted: #4f655e;
+  --weather-line: #d8e4dc;
+  margin: 0 0 22px;
+  border: 1px solid var(--weather-line);
+  border-radius: 20px;
+  background: #f6f9f6;
+  overflow: hidden;
+}
+.finland-regional-weather > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(14px, 2.5vw, 24px);
+  background: linear-gradient(120deg, #214f43, #173b36);
+  color: #fffdf7;
+  cursor: pointer;
+  list-style: none;
+}
+.finland-regional-weather > summary::-webkit-details-marker { display: none; }
+.finland-regional-weather > summary:focus-visible { outline: 3px solid #d8ebdf; outline-offset: -5px; }
+.finland-regional-weather-heading {
+  display: grid;
+  gap: 4px;
+}
+.finland-regional-weather-heading strong {
+  font: 600 clamp(23px, 3vw, 32px)/1.1 var(--heading, Georgia, serif);
+  letter-spacing: -.025em;
+}
+.finland-regional-weather-heading small {
+  color: #e0ede5;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.finland-regional-weather-summary-status {
+  justify-self: start;
+  padding: 5px 9px;
+  border: 1px solid #b9d6c470;
+  border-radius: 999px;
+  color: #f1f8f3;
+  background: #ffffff12;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.finland-regional-weather-chevron {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #c8e0cf58;
+  border-radius: 11px;
+}
+.finland-regional-weather-chevron::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.finland-regional-weather[open] .finland-regional-weather-chevron::after {
+  transform: translateY(2px) rotate(225deg);
+}
+#finland-regional-weather-panel {
+  container: regional-weather / inline-size;
+  padding: clamp(10px, 2vw, 18px);
+}
+.finland-regional-weather-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+.finland-regional-weather-intro p {
+  flex: 1 1 205px;
+  margin: 0;
+  color: var(--weather-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.finland-regional-weather-intro button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #c8dbd0;
+  border-radius: 11px;
+  background: #fff;
+  color: #215647;
+  font: 700 13px/1.25 var(--body, system-ui, sans-serif);
+  cursor: pointer;
+}
+.finland-regional-weather-intro button:hover { background: #e8f2ed; }
+.finland-regional-weather-intro button[aria-disabled=true] { cursor: progress; }
+.finland-regional-weather-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(7px, 1vw, 12px);
+}
+.finland-regional-weather-city {
+  display: grid;
+  grid-template-rows: 1fr auto auto 1fr;
+  align-items: start;
+  gap: 6px;
+  min-width: 0;
+  padding: clamp(9px, 1.25vw, 15px);
+  border: 1px solid var(--weather-line);
+  border-radius: 15px;
+  background: #fff;
+  color: var(--weather-ink);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color .15s, background-color .15s;
+}
+.finland-regional-weather-city:hover { border-color: #83ad9a; background: #f5faf7; }
+.finland-regional-weather-city.is-selected {
+  border-color: #568872;
+  background: #e8f3ec;
+  box-shadow: inset 0 0 0 1px #568872;
+}
+.finland-regional-weather-city:focus-visible,
+.finland-regional-weather-intro button:focus-visible,
+.finland-regional-weather-footer a:focus-visible {
+  outline: 2px solid #1d6450;
+  outline-offset: 2px;
+}
+.finland-regional-weather-place { display: grid; gap: 2px; }
+.finland-regional-weather-place strong {
+  font-size: 15px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.finland-regional-weather-place small,
+.finland-regional-weather-condition,
+.finland-observation-time {
+  color: var(--weather-muted);
+  font-size: 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.finland-regional-weather-reading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.finland-regional-weather-reading b {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  white-space: nowrap;
+  font: 600 clamp(23px, 3vw, 30px)/1.05 var(--heading, Georgia, serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.035em;
+}
+.finland-regional-weather-reading b small {
+  color: var(--weather-muted);
+  font: 700 12px/1 var(--body, system-ui, sans-serif);
+  letter-spacing: 0;
+}
+.finland-regional-weather-icon {
+  display: grid;
+  flex: 0 0 32px;
+  place-items: center;
+  height: 32px;
+  border-radius: 10px;
+  background: #eef3f4;
+  font-size: 18px;
+}
+.finland-regional-weather-condition { font-weight: 600; }
+.finland-observation-time {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 3px 7px;
+  padding-top: 7px;
+  border-top: 1px solid var(--weather-line);
+}
+.finland-observation-time time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #28584a;
+}
+.finland-observation-time > span { flex: 1 1 75px; }
+.finland-regional-weather-footer { margin-top: 12px; text-align: right; }
+.finland-regional-weather-footer a {
+  color: #395e52;
+  font-size: 12px;
+  text-underline-offset: 3px;
+}
+@container regional-weather (min-width: 570px) {
+  .finland-regional-weather-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container regional-weather (min-width: 820px) {
+  .finland-regional-weather-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container regional-weather (min-width: 1050px) {
+  .finland-regional-weather-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  .finland-regional-weather > summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .finland-regional-weather-chevron { grid-area: 1 / 2; }
+  .finland-regional-weather-summary-status { grid-column: 1 / -1; }
+}
 .finland-daily-promo{background:#fff;border:1px solid var(--line,#e4eae4);border-radius:15px;padding:14px 17px;margin:13px 0 22px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
 .finland-daily-promo h2{font:700 14px var(--heading,Inter,sans-serif);margin:3px 0}
 .finland-daily-promo p{font-size:12px;color:#7e8d85;margin:0}
@@ -412,9 +589,6 @@
 @media(max-width:760px){.finland-democracy-heading{align-items:flex-start;flex-direction:column;gap:4px}.finland-democracy-phrase{align-items:flex-start;flex-direction:column}.finland-democracy-phrase button{align-self:flex-start}}
 @media(max-width:540px){.finland-civic-choices,.finland-civic-services{grid-template-columns:1fr}.finland-civic-choice,.finland-civic-service{min-height:42px}.finland-civic-result-top{align-items:flex-start;flex-direction:column}.finland-civic-result-top .finland-civic-word{width:100%}}
 @media(max-width:420px){.finland-democracy-path,.finland-democracy-words{grid-template-columns:1fr}.finland-democracy-word .finland-extra-word-actions{flex-direction:row}}
-@media(max-width:1000px){.finland-regional-weather-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:760px){.finland-regional-weather-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.finland-regional-weather{margin:-8px 0 16px}.finland-regional-weather-intro{display:block}.finland-regional-weather-intro [role=status]{display:block;margin-top:4px;text-align:left}}
-@media(max-width:520px){.finland-regional-weather>summary{gap:7px;padding:10px}.finland-regional-weather-summary-status{max-width:95px;overflow:hidden;text-overflow:ellipsis}.finland-regional-weather-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.finland-regional-weather-city{min-height:72px;padding:7px}.finland-regional-weather-city-top strong{font-size:12px}.finland-regional-weather-footer{align-items:flex-start;flex-direction:column;gap:4px}}
 .finland-daily-quiz{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:#f2f6f1;border:1px solid #dfe9df;border-radius:16px;padding:17px;margin:18px 0}
 .finland-daily-quiz h2{font:700 17px var(--heading,Inter,sans-serif);color:#19362e;margin:3px 0 4px}
 .finland-daily-quiz>div:first-child>p,.finland-quiz-prompt{font-size:12px;color:#65766e;line-height:1.6;margin:0}
@@ -1815,4 +1989,3 @@
 @media(max-width:680px){.finland-settling-hero{grid-template-columns:1fr}.finland-settling-diagram{width:min(100%,380px);margin-inline:auto}.finland-settling-records{grid-template-columns:1fr}.finland-settling-record{padding:10px}.finland-settling-steps{grid-template-columns:1fr}}
 @media(max-width:460px){.finland-settling-experience{padding:9px}.finland-settling-hero{align-items:flex-start;padding:13px}.finland-settling-subheading{align-items:flex-start;flex-direction:column;gap:4px}.finland-settling-sources a{flex:1 1 100%;text-align:center}}
 @media(max-width:520px){.finland-status-head{align-items:flex-start;flex-wrap:wrap}}
-@media(max-width:520px){.finland-regional-weather>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"heading chevron" "status chevron";align-items:center;gap:5px 8px}.finland-regional-weather>summary>span:first-child{grid-area:heading}.finland-regional-weather-summary-status{grid-area:status;max-width:none;overflow:visible;text-overflow:clip;white-space:normal;line-height:1.35}.finland-regional-weather-chevron{grid-area:chevron;align-self:center}}

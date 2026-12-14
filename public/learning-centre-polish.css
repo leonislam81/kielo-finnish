@@ -108,10 +108,6 @@ body { background: var(--paper); color: var(--ink); }
 .finland-weather-main { gap: 13px; }
 .finland-weather-icon { font-size: 30px; }
 .finland-weather-credit { color: #78867c; }
-.finland-regional-weather { margin: 0 0 23px; border-color: var(--line); border-radius: 15px; background: var(--white); }
-.finland-regional-weather > summary { padding: 12px 15px; }
-.finland-regional-weather[open] > summary { background: #f8f8f1; }
-.finland-regional-weather-city { border-color: #e6e9df; border-radius: 11px; }
 
 .daily-word-card, .finland-daily-promo, .review-panel, .match-panel, .finland-trail-overview, .finland-facts, .finland-topic-panel {
   border-radius: 19px;
@@ -187,7 +183,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .section-head p { line-height: 1.55; }
   .finland-status-grid { grid-template-columns: 1fr; gap: 8px; }
   .finland-status-card { padding: 13px 14px; }
-  .finland-regional-weather { margin-bottom: 18px; }
   .daily-word-card { grid-template-columns: 1fr; }
   .daily-word-visual { min-height: 180px; grid-row: 1; }
   .daily-word-copy { padding: 17px; }

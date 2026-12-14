@@ -276,13 +276,28 @@
       const record = weather.current(city.id);
       const condition = weather.conditions(record);
       const label = !record && regionalWeatherRequest ? "Loading…" : condition.label;
-      const temperature = weather.temperature(record);
-      const time = record ? weather.time(record.at) : "";
-      const accessible = [city.name, city.region, temperature, label, record?.station, time].filter(Boolean).join(", ");
-      return '<button class="finland-regional-weather-city '+(selected===city.id?"is-selected":"")+'" type="button" data-regional-weather-city="'+city.id+'" aria-pressed="'+(selected===city.id)+'" aria-label="'+esc(accessible)+'"><span class="finland-regional-weather-city-top"><strong>'+esc(city.name)+'</strong><span aria-hidden="true">'+condition.icon+'</span></span><small>'+esc(city.region)+'</small><span class="finland-regional-weather-city-bottom"><b>'+temperature+'</b><span>'+esc(label)+'</span></span>' +
-        (record ? '<small class="finland-observation-time">' + esc(time + " · " + record.station) + '</small>' : '') + '</button>';
+      const isSelected = selected === city.id;
+      const reading = weather.temperature(record);
+      const temperature = record
+        ? `<b>${esc(reading.slice(0, -2))}<small>°C</small></b>`
+        : "<b>—</b>";
+      const observation = record
+        ? `<time datetime="${new Date(record.at).toISOString()}">${weather.time(record.at)}</time><span>${esc(record.station)}</span>`
+        : `<span>${regionalWeatherRequest ? "Checking station…" : "No recent observation"}</span>`;
+      const icon = condition.icon === "·" ? "—" : condition.icon;
+      return `<button class="finland-regional-weather-city${isSelected ? " is-selected" : ""}" type="button" data-regional-weather-city="${city.id}" aria-pressed="${isSelected}">
+        <span class="finland-regional-weather-place"><strong>${esc(city.name)}</strong><small>${esc(city.region)}</small></span>
+        <span class="finland-regional-weather-reading">${temperature}<span class="finland-regional-weather-icon" aria-hidden="true">${icon}</span></span>
+        <span class="finland-regional-weather-condition">${esc(label)}</span>
+        <span class="finland-observation-time">${observation}</span>
+      </button>`;
     }).join("");
-    return '<div class="finland-regional-weather-intro"><p>One representative station per region. Observation times are shown in Finland local time.</p><span role="status">'+esc(regionalWeatherStatus())+'</span></div><div class="finland-regional-weather-grid" role="group" aria-label="Weather station observations for Finland’s 19 regions">'+cards+'</div><div class="finland-regional-weather-footer"><small><a href="https://en.ilmatieteenlaitos.fi/open-data" target="_blank" rel="noreferrer">Finnish Meteorological Institute · CC BY 4.0</a></small><button type="button" data-regional-weather-refresh>Refresh all regions ↻</button></div>';
+    return `<div class="finland-regional-weather-intro">
+        <p>One station per region · Times shown in Finland local time</p>
+        <button type="button" data-regional-weather-refresh aria-disabled="${Boolean(regionalWeatherRequest)}"><span aria-hidden="true">↻</span> ${regionalWeatherRequest ? "Refreshing…" : "Refresh stations"}</button>
+      </div>
+      <div class="finland-regional-weather-grid" role="group" aria-label="Weather station observations for Finland’s 19 regions">${cards}</div>
+      <div class="finland-regional-weather-footer"><a href="https://en.ilmatieteenlaitos.fi/open-data" target="_blank" rel="noreferrer">Finnish Meteorological Institute · CC BY 4.0</a></div>`;
   }
   function regionalWeatherStatus() {
     if (regionalWeatherRequest) return "Checking stations…";
@@ -1754,7 +1769,11 @@
       const regional=document.createElement("details");regional.className="finland-regional-weather";regional.id="finland-regional-weather";
       const showAllRegions=localStorage.getItem("kielo-regional-weather-open")!=="false";
       regional.open=showAllRegions;
-      regional.innerHTML='<summary><span><strong>Weather across all 19 regions</strong><small>FMI observations · one station per region</small></span><span class="finland-regional-weather-summary-status" id="finland-regional-weather-summary-status">'+esc(regionalWeatherStatus())+'</span><span class="finland-regional-weather-chevron" aria-hidden="true">⌄</span></summary><div id="finland-regional-weather-panel">'+regionalWeatherPanelMarkup()+'</div>';
+      regional.innerHTML=`<summary>
+        <span class="finland-regional-weather-heading"><strong>Regional weather</strong><small>FMI observations across Finland’s 19 regions</small></span>
+        <span class="finland-regional-weather-summary-status" id="finland-regional-weather-summary-status" role="status">${esc(regionalWeatherStatus())}</span>
+        <span class="finland-regional-weather-chevron" aria-hidden="true"></span>
+      </summary><div id="finland-regional-weather-panel">${regionalWeatherPanelMarkup()}</div>`;
       regional.addEventListener("toggle",()=>{localStorage.setItem("kielo-regional-weather-open",String(regional.open));if(regional.open)loadRegionalWeather()});
       page.querySelector("#finland-status")?.insertAdjacentElement("afterend",regional);
       loadWeather();
