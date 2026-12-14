@@ -24,5 +24,4 @@
     attributes: true,
     attributeFilter: ["class"]
   });
-  new MutationObserver(updateTitle).observe(page, { childList: true, subtree: true });
 })();

@@ -583,11 +583,15 @@
     $$('[data-cv-label]').forEach(label => { label.textContent = outputLabels[state.cvLanguage][label.dataset.cvLabel] || ''; });
   }
   function openBuilder() {
-    $('#cv-builder-app').hidden = false;
-    if (lastSavedState) applyState(lastSavedState);
-    else applyState(sampleState(appLanguage()));
+    const app = $('#cv-builder-app');
+    if (app.hidden) {
+      app.hidden = false;
+      applyState(lastSavedState || sampleState(appLanguage()));
+    }
     $('#cv-start').querySelector('[data-cv-ui]').textContent = lastSavedState ? words().continueButton : words().startButton;
-    $('#cv-builder-app').scrollIntoView({ behavior:'smooth', block:'start' });
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    app.scrollIntoView({ behavior:reducedMotion ? 'auto' : 'smooth', block:'start' });
+    $('#cv-name').focus({preventScroll:true});
   }
   function switchLanguage() {
     const state = $('#cv-builder-app').hidden ? lastSavedState : currentState();
@@ -918,8 +922,7 @@
       else exportImage(button.dataset.cvExport);
     }));
     ui?.addEventListener('change',switchLanguage);
-    applyState(lastSavedState || sampleState(appLanguage()));
-    if (refreshSample) safeSave(currentState());
+    if (refreshSample) safeSave(lastSavedState);
   }
   initialize();
 })();

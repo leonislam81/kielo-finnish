@@ -52,12 +52,15 @@
     });
   }
   if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
-    navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"})
-      .then(registration=>{
-        if(navigator.onLine)registration.update().catch(()=>{});
-        return navigator.serviceWorker.ready;
-      })
+    const registerOffline = () => navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"})
+      .then(() => navigator.serviceWorker.ready)
       .then(()=>{offlineReady=true;document.documentElement.classList.add("offline-ready");updateConnection();})
       .catch(()=>{});
+    const scheduleOffline = () => {
+      if ("requestIdleCallback" in window) requestIdleCallback(registerOffline, {timeout: 2500});
+      else window.setTimeout(registerOffline, 500);
+    };
+    if (document.readyState === "complete") scheduleOffline();
+    else window.addEventListener("load", scheduleOffline, {once: true});
   }
 })();

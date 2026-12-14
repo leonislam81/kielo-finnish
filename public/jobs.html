@@ -15,7 +15,8 @@
   <script src="./jobs.js?v=7" defer></script>
   <script src="./jobs-guide.js?v=2" defer></script>
   <script src="./jobs-workspace.js?v=3" defer></script>
-  <script src="./cv-builder.js?v=5" defer></script>
+  <script src="./cv-builder.js?v=6" defer></script>
+  <link rel="stylesheet" href="./kielo-navigation.css?v=1" />
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -43,6 +44,16 @@
   </header>
 
   <main id="main">
+    <nav class="kielo-jump" aria-labelledby="kielo-jump-title"><div class="kielo-jump-inner">
+      <span id="kielo-jump-title"><span lang="en">On this page</span><span lang="fi">Tällä sivulla</span><span lang="bn">এই পৃষ্ঠায়</span></span>
+      <ul>
+        <li><a href="#job-plan"><span lang="en">Job search</span><span lang="fi">Työnhaku</span><span lang="bn">চাকরি খোঁজা</span></a></li>
+        <li><a href="#cities"><span lang="en">Cities</span><span lang="fi">Kaupungit</span><span lang="bn">শহর</span></a></li>
+        <li><a href="#marketplaces"><span lang="en">Job sites</span><span lang="fi">Työnhakusivustot</span><span lang="bn">চাকরির সাইট</span></a></li>
+        <li><a href="#my-jobs"><span lang="en">My applications</span><span lang="fi">Omat hakemukset</span><span lang="bn">আমার আবেদন</span></a></li>
+        <li><a href="#create-cv"><span lang="en">Create a CV</span><span lang="fi">Luo CV</span><span lang="bn">সিভি তৈরি</span></a></li>
+      </ul>
+    </div></nav>
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <span class="eyebrow"><i></i><span data-i18n="heroKicker">WORK · GROW · BELONG</span></span>
@@ -51,7 +62,7 @@
         <div class="hero-badges"><span><i>✓</i><span data-i18n="heroBadge1">City and career guidance</span></span><span><i>✓</i><span data-i18n="heroBadge2">Real job links stay at their source</span></span></div>
       </div>
       <aside class="hero-art" aria-label="A calm start to your work journey in Finland">
-        <img src="./images/kielo-cover.webp" alt="A learner by the water on an autumn day in Finland" />
+        <img src="./images/kielo-cover.webp" srcset="./images/kielo-cover-560.webp 560w, ./images/kielo-cover-840.webp 840w, ./images/kielo-cover.webp 1200w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1200px) 48vw, 580px" width="1200" height="1600" fetchpriority="high" decoding="async" alt="A learner by the water on an autumn day in Finland" />
         <div class="art-shade"></div>
         <div class="art-caption"><small>SUOMI · FINLAND</small><strong data-i18n="artCaption">Find a path that feels like yours.</strong></div>
         <span class="art-stamp" aria-hidden="true">työ<br /><small>work</small></span>

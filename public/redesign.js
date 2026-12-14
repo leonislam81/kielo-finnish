@@ -1821,7 +1821,6 @@
   function enhance(){
     enhanceHome();enhanceExplorer();enhanceFinlandReviewWords();
     const regionMap=document.getElementById("finland-region-map");if(regionMap)hydrateFinlandRegionMap(regionMap);
-    const top=document.getElementById("connection-label");if(top)top.textContent="Finland · Europe/Helsinki";
   }
   document.addEventListener("click",event=>{
     const placementStart=event.target.closest("[data-placement-start]");

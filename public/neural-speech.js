@@ -20,6 +20,7 @@
   let localSpeechApi = null;
   let localPreparation = null;
   let warmupStarted = false;
+  let startupWarmupTimer = 0;
   let speechObserver = null;
   let speechContentObserver = null;
   let scanFrame = 0;
@@ -159,7 +160,7 @@ function localAudioKey(text, style, speed) {
 
   function observeVisibleSpeech() {
     const content = document.getElementById("page-content");
-    if (!content || !selectedLocalStyle() || isDataSaver()) return;
+    if (!content || !selectedLocalStyle() || isDataSaver() || !localSpeechApi?.isReady()) return;
     const selector = SPEECH_BUTTON_SELECTOR;
     if (speechObserver) speechObserver.disconnect();
     if ("IntersectionObserver" in window) {
@@ -199,11 +200,12 @@ function localAudioKey(text, style, speed) {
   }
 
   function scheduleBackgroundWarmup() {
-    if (!selectedLocalStyle() || isDataSaver()) return;
-  // Start fetching the voice as soon as the page is ready, while the learner
-  // is reading. Waiting for an idle callback meant a quick first tap could be
-  // the event that began the large model download.
-  startBackgroundWarmup();
+    if (!selectedLocalStyle() || isDataSaver() || navigator.connection?.effectiveType === "3g" ||
+        !navigator.onLine || document.visibilityState === "hidden" || warmupStarted || startupWarmupTimer) return;
+    startupWarmupTimer = window.setTimeout(() => {
+      startupWarmupTimer = 0;
+      startBackgroundWarmup();
+    }, 2500);
   }
 
   function apiBase() {
@@ -847,7 +849,7 @@ function localAudioKey(text, style, speed) {
     scheduleBackgroundWarmup();
     observeVisibleSpeech();
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scheduleWarmupAfterPageLoad, { once: true });
-  else scheduleWarmupAfterPageLoad();
+  if (document.readyState === "complete") scheduleWarmupAfterPageLoad();
+  else window.addEventListener("load", scheduleWarmupAfterPageLoad, { once: true });
   window.addEventListener("pagehide", stop);
 })();

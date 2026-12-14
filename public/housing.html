@@ -24,11 +24,22 @@
     @media(max-width:340px){.tools select{width:47px;padding-inline:3px}.mark{width:34px;height:34px}.brand b{font-size:21px}.hero-art{min-height:220px}.route-grid{grid-template-columns:1fr}.route{min-height:0;display:grid;grid-template-columns:34px 1fr;align-items:center}.route .ico{grid-row:span 2}}
     small,sub,sup{font-size:max(12px,1em)}
   </style>
+  <link rel="stylesheet" href="./kielo-navigation.css?v=1" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top"><div class="wrap top-in"><a class="brand" href="./index.html"><span class="mark">✿</span><span><b>Kielo</b><small>FINLAND, WITH YOU</small></span></a><nav class="nav" id="nav"><a href="./index.html">Home</a><a href="./learn.html">Learn Finnish</a><a href="./jobs.html">Work</a><a href="./study.html">Study</a><a class="current" href="#main" aria-current="page">Make a home</a></nav><div class="tools"><select id="ui-language" aria-label="Site language"><option value="en">EN</option><option value="fi">FI</option></select><button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button></div></div></header>
   <main id="main" class="wrap">
+    <nav class="kielo-jump" aria-labelledby="kielo-jump-title"><div class="kielo-jump-inner">
+      <span id="kielo-jump-title"><span lang="en">On this page</span><span lang="fi">Tällä sivulla</span><span lang="bn">এই পৃষ্ঠায়</span></span>
+      <ul>
+        <li><a href="#rent"><span lang="en">Rent</span><span lang="fi">Vuokraaminen</span><span lang="bn">Rent</span></a></li>
+        <li><a href="#students"><span lang="en">Student housing</span><span lang="fi">Opiskelija-asunnot</span><span lang="bn">Student housing</span></a></li>
+        <li><a href="#buy"><span lang="en">Buy</span><span lang="fi">Ostaminen</span><span lang="bn">Buy</span></a></li>
+        <li><a href="#build"><span lang="en">Build</span><span lang="fi">Rakentaminen</span><span lang="bn">Build</span></a></li>
+        <li><a href="#regions"><span lang="en">Regions</span><span lang="fi">Maakunnat</span><span lang="bn">Regions</span></a></li>
+      </ul>
+    </div></nav>
     <section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> FIND A PLACE · MAKE IT HOME</span><h1>Make a home <em>in Finland.</em></h1><p>Rent your first place, find student housing, understand buying or building, and choose a town that fits the life you want.</p><div class="btn-row"><a class="btn" href="#routes">Explore your options <span>↓</span></a><a class="btn light" href="#places">Find your kind of place</a></div><p class="note">A clear starting point for newcomers, students, couples and future homeowners.</p></div><div class="hero-art" aria-label="Illustration of a Finnish home among trees"><span class="sun"></span><span class="hill"></span><span class="pine-tree"></span><span class="house"><i class="window"></i></span><div class="art-card"><span>A good first word</span><b>koti</b><span>home · koti</span></div><span class="art-tag">YOUR<br>OWN<br>PACE</span><span class="art-caption">A little place to belong · Suomi</span></div></section>
     <section id="routes" class="route-grid" aria-label="Choose a housing route">
       <button class="route" data-target="rent" aria-pressed="true"><span class="ico">⌂</span><strong>Rent a home</strong><span>Search, sign and settle in</span></button>
