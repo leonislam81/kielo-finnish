@@ -50,6 +50,9 @@
 .finland-regional-weather-city>small{overflow:hidden;color:#636d66;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
 .finland-regional-weather-city-bottom b{color:#254c3b;font:750 16px/1 var(--heading,Inter,sans-serif)}
 .finland-regional-weather-city-bottom>span{overflow:hidden;color:#616d65;font-size:12px;text-align:right;text-overflow:ellipsis;white-space:nowrap}
+.finland-regional-weather-city-bottom{flex-wrap:wrap}
+.finland-regional-weather-city-bottom>span,.finland-regional-weather-city>.finland-observation-time{white-space:normal;overflow-wrap:anywhere}
+.finland-regional-weather-city>.finland-observation-time{padding-top:4px;border-top:1px solid #e6ece5}
 .finland-regional-weather-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;padding-top:8px;border-top:1px solid #edf1eb}
 .finland-regional-weather-footer small{color:#6b746d;font-size:12px}
 .finland-regional-weather-footer button{border:0;background:none;color:#557861;font-size:12px;font-weight:700;cursor:pointer}

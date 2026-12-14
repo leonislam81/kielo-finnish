@@ -2,31 +2,30 @@
   "use strict";
   const HELSINKI_ZONE="Europe/Helsinki";
   const cityKey="kielo-finland-city-v1";
-  const weatherKey="kielo-finland-weather-v1";
-  const regionalWeatherKey="kielo-finland-regional-weather-v1";
+  const weather = window.KieloStationWeather;
   const dailyProgressKey="kielo-daily-100-progress-v1";
   const dailyTargetKey="kielo-daily-word-target-v1";
   const dailyFocusKey="kielo-daily-word-focus-v1";
   const cities=[
-    {id:"helsinki",name:"Helsinki",region:"Uusimaa",lat:60.16952,lon:24.93545},
-    {id:"turku",name:"Turku",region:"Southwest Finland",lat:60.45148,lon:22.26869},
-    {id:"pori",name:"Pori",region:"Satakunta",lat:61.48072,lon:21.78518},
-    {id:"hamenlinna",name:"Hämeenlinna",region:"Kanta-Häme",lat:60.99596,lon:24.46434},
-    {id:"tampere",name:"Tampere",region:"Pirkanmaa",lat:61.49911,lon:23.78712},
-    {id:"lahti",name:"Lahti",region:"Päijät-Häme",lat:60.98267,lon:25.66151},
-    {id:"kotka",name:"Kotka",region:"Kymenlaakso",lat:60.46640,lon:26.94582},
-    {id:"lappeenranta",name:"Lappeenranta",region:"South Karelia",lat:61.05871,lon:28.18871},
-    {id:"mikkeli",name:"Mikkeli",region:"South Savo",lat:61.68857,lon:27.27227},
-    {id:"kuopio",name:"Kuopio",region:"North Savo",lat:62.89238,lon:27.67703},
-    {id:"joensuu",name:"Joensuu",region:"North Karelia",lat:62.60118,lon:29.76316},
-    {id:"jyvaskyla",name:"Jyväskylä",region:"Central Finland",lat:62.24147,lon:25.72088},
-    {id:"seinajoki",name:"Seinäjoki",region:"South Ostrobothnia",lat:62.79446,lon:22.82822},
-    {id:"vaasa",name:"Vaasa",region:"Ostrobothnia",lat:63.09600,lon:21.61577},
-    {id:"kokkola",name:"Kokkola",region:"Central Ostrobothnia",lat:63.83847,lon:23.13066},
-    {id:"oulu",name:"Oulu",region:"North Ostrobothnia",lat:65.01236,lon:25.46816},
-    {id:"kajaani",name:"Kajaani",region:"Kainuu",lat:64.22728,lon:27.72846},
-    {id:"rovaniemi",name:"Rovaniemi",region:"Lapland",lat:66.49897,lon:25.68867},
-    {id:"mariehamn",name:"Mariehamn",region:"Åland",lat:60.09726,lon:19.93481}
+    {id:"helsinki",name:"Helsinki",region:"Uusimaa"},
+    {id:"turku",name:"Turku",region:"Southwest Finland"},
+    {id:"pori",name:"Pori",region:"Satakunta"},
+    {id:"hamenlinna",name:"Hämeenlinna",region:"Kanta-Häme"},
+    {id:"tampere",name:"Tampere",region:"Pirkanmaa"},
+    {id:"lahti",name:"Lahti",region:"Päijät-Häme"},
+    {id:"kotka",name:"Kotka",region:"Kymenlaakso"},
+    {id:"lappeenranta",name:"Lappeenranta",region:"South Karelia"},
+    {id:"mikkeli",name:"Mikkeli",region:"South Savo"},
+    {id:"kuopio",name:"Kuopio",region:"North Savo"},
+    {id:"joensuu",name:"Joensuu",region:"North Karelia"},
+    {id:"jyvaskyla",name:"Jyväskylä",region:"Central Finland"},
+    {id:"seinajoki",name:"Seinäjoki",region:"South Ostrobothnia"},
+    {id:"vaasa",name:"Vaasa",region:"Ostrobothnia"},
+    {id:"kokkola",name:"Kokkola",region:"Central Ostrobothnia"},
+    {id:"oulu",name:"Oulu",region:"North Ostrobothnia"},
+    {id:"kajaani",name:"Kajaani",region:"Kainuu"},
+    {id:"rovaniemi",name:"Rovaniemi",region:"Lapland"},
+    {id:"mariehamn",name:"Mariehamn",region:"Åland"}
   ];
   const peopleRegions=[
     {code:"MK01",name:"Uusimaa",city:"Helsinki",population:1799629,age65:18.6,finnish:73.1,swedish:7.1,sami:145,other:19.8},
@@ -189,28 +188,12 @@
   function formattedHelsinkiDate(date=new Date()){
     return new Intl.DateTimeFormat("en-US",{timeZone:HELSINKI_ZONE,weekday:"long",day:"numeric",month:"long"}).format(date);
   }
-  let cachedWeather=readJSON(weatherKey,null),weatherRequest=null,lastWeatherMessage="",cachedRegionalWeather=readJSON(regionalWeatherKey,null),regionalWeatherRequest=null,regionalWeatherMessage="";
+  let regionalWeatherRequest = null;
+  const cityWeatherRequests = new Set();
+  const failedWeather = new Set();
   let frequentWordPromise=null,frequentWordsReady=false,frequentWordsError="";
   let fullDictionaryPromise=null,fullDictionaryCachePromise=null,fullDictionaryEntries=null,fullDictionaryError="",fullDictionarySavedOffline=false,fullDictionaryAbortController=null;
   let dictionarySearchTimer=0,dictionarySearchGeneration=0,dictionarySearchState={needle:"",status:"idle",entries:[],total:0,scanned:0,datasetSize:0,capped:false},dictionaryPage=0,dictionaryMorphologyState={needle:"",status:"idle",analyses:[]},placementIndex=0,placementScore=0,placementAnswered=false,placementChoice=-1;
-  function weatherLabel(code){
-    if(code===0)return ["Clear sky","☀️"];
-    if(code===1)return ["Mostly clear","🌤️"];
-    if(code===2)return ["Partly cloudy","⛅"];
-    if(code===3)return ["Overcast","☁️"];
-    if(code===45||code===48)return ["Fog","🌫️"];
-    if(code>=51&&code<=57)return ["Drizzle","🌦️"];
-    if(code>=61&&code<=67)return ["Rain","🌧️"];
-    if(code>=71&&code<=77)return ["Snow","🌨️"];
-    if(code>=80&&code<=82)return ["Rain showers","🌧️"];
-    if(code>=85&&code<=86)return ["Snow showers","🌨️"];
-    if(code>=95)return ["Thunderstorm","⛈️"];
-    return ["Current conditions","🌤️"];
-  }
-  function localUpdated(when){
-    if(!when)return "Waiting for the first update";
-    return "Updated "+new Intl.DateTimeFormat("en-US",{timeZone:HELSINKI_ZONE,hour:"numeric",minute:"2-digit"}).format(new Date(when))+" Finland time";
-  }
   async function fetchGzipJson(path,{signal,onProgress}={}){
     if(!("DecompressionStream"in window))throw new Error("This browser cannot open the compressed word bank.");
     const response=await fetch(new URL(path,document.baseURI),{cache:"force-cache",signal});
@@ -232,30 +215,29 @@
     return new Response(stream).json();
   }
   function statusMarkup(){
-    const city=cityNow(),weather=cachedWeather?.cityId===city.id?cachedWeather:null;
-    const current=weather?.current,conditions=current?weatherLabel(Number(current.weather_code)):null;
-    const regionCount=cities.length;
-    const cityOptions=cities.map(item=>'<option value="'+item.id+'" '+(item.id===city.id?"selected":"")+'>'+item.name+' · '+item.region+"</option>").join("");
-    const temperature=current?Math.round(Number(current.temperature_2m))+"°C":"—";
-    const apparent=current?Math.round(Number(current.apparent_temperature))+"°":"";
-    const summary=current?conditions[0]:(lastWeatherMessage||"Loading current conditions…");
-    const icon=current?conditions[1]:"🌦️";
-    const wind=current?Math.round(Number(current.wind_speed_10m))+" km/h":"—";
-    const humidity=current?Math.round(Number(current.relative_humidity_2m))+"%":"—";
+    const city = cityNow();
+    const regionCount = cities.length;
+    const cityOptions = cities.map(item =>
+      '<option value="' + item.id + '" ' + (item.id === city.id ? "selected" : "") + '>' + item.name + ' · ' + item.region + "</option>"
+    ).join("");
     return '<section class="finland-status-grid" id="finland-status" aria-label="Finland local time and weather">'+
       '<article class="finland-status-card"><div class="finland-status-head"><div class="finland-status-label"><span class="status-icon" aria-hidden="true">◷</span> Finland local time</div><span class="finland-live">LIVE CLOCK</span></div><div class="finland-clock-line"><time class="finland-clock" id="finland-clock" aria-label="Current time in Finland">—:—:—</time><span class="finland-timezone" id="finland-timezone"></span></div><div class="finland-clock-date" id="finland-date"></div></article>'+
-      '<article class="finland-status-card"><div class="finland-status-head"><div class="finland-status-label"><span class="status-icon" aria-hidden="true">☁</span> Current weather <span class="finland-region-count">'+regionCount+' regions</span></div><div class="finland-weather-tools"><label class="sr-only" for="finland-city">Choose weather for one of Finland’s '+regionCount+' regions</label><select class="finland-city-select" id="finland-city" aria-label="Choose weather for one of Finland’s '+regionCount+' regions">'+cityOptions+'</select><button class="finland-refresh" type="button" data-weather-refresh aria-label="Refresh weather" title="Refresh weather">↻</button></div></div><div class="finland-weather-main" id="finland-weather-content"><span class="finland-weather-icon" aria-hidden="true">'+icon+'</span><div><div class="finland-temperature">'+esc(temperature)+' <span class="finland-weather-copy">'+esc(summary)+'</span></div><div class="finland-weather-copy">'+(current?"Feels like "+esc(apparent):"Weather can take a few seconds to load")+'</div></div><div class="finland-weather-facts">Wind '+esc(wind)+'<br>Humidity '+esc(humidity)+'</div></div><div class="finland-weather-credit"><span id="finland-weather-updated">'+esc(localUpdated(weather?.updatedAt))+'</span><a href="https://open-meteo.com/en/terms" target="_blank" rel="noreferrer" title="Free API use is for non-commercial purposes and requires CC BY 4.0 attribution">Weather by Open-Meteo · CC BY 4.0 ↗</a></div></article></section>';
+      '<article class="finland-status-card"><div class="finland-status-head"><div class="finland-status-label"><span class="status-icon" aria-hidden="true">☁</span> Station weather <span class="finland-region-count">'+regionCount+' regions</span></div><div class="finland-weather-tools"><label class="sr-only" for="finland-city">Choose a weather region</label><select class="finland-city-select" id="finland-city">'+cityOptions+'</select><button class="finland-refresh" type="button" data-weather-refresh aria-label="Refresh weather" title="Refresh weather">↻</button></div></div><div id="finland-weather-content">'+stationMarkup(city)+'</div></article></section>';
   }
-  function refreshStatusContent(){
-    const card=document.getElementById("finland-status");if(!card)return;
-    const city=cityNow(),weather=cachedWeather?.cityId===city.id?cachedWeather:null,current=weather?.current,conditions=current?weatherLabel(Number(current.weather_code)):null;
-    const icon=card.querySelector(".finland-weather-icon"),temp=card.querySelector(".finland-temperature"),copy=card.querySelector(".finland-weather-copy"),facts=card.querySelector(".finland-weather-facts"),updated=document.getElementById("finland-weather-updated");
-    if(icon)icon.textContent=current?conditions[1]:"🌦️";
-    if(temp)temp.innerHTML=esc(current?Math.round(Number(current.temperature_2m))+"°C":"—")+' <span class="finland-weather-copy">'+esc(current?conditions[0]:(lastWeatherMessage||"Loading current conditions…"))+"</span>";
-    const secondary=card.querySelector(".finland-temperature")?.parentElement?.querySelector(":scope > .finland-weather-copy");
-    if(secondary)secondary.textContent=current?"Feels like "+Math.round(Number(current.apparent_temperature))+"°":"Weather can take a few seconds to load";
-    if(facts)facts.innerHTML="Wind "+(current?Math.round(Number(current.wind_speed_10m))+" km/h":"—")+"<br>Humidity "+(current?Math.round(Number(current.relative_humidity_2m))+"%":"—");
-    if(updated)updated.textContent=localUpdated(weather?.updatedAt);
+  function stationMarkup(city) {
+    const record = weather.current(city.id);
+    const condition = weather.conditions(record);
+    const label = !record && (cityWeatherRequests.has(city.id) || regionalWeatherRequest) ? "Loading station data…" : condition.label;
+    const wind = record?.wind == null ? "—" : Math.round(record.wind * 3.6) + " km/h";
+    const humidity = record?.humidity == null ? "—" : record.humidity + "%";
+    const time = record ? "Observed " + weather.time(record.at) + " Finland time" : "No recent observation";
+    const failed = record && failedWeather.has(city.id) ? " · Refresh unavailable" : "";
+    const station = record ? '<div class="finland-weather-copy">' + esc(record.station) + '</div>' : "";
+    return '<div class="finland-weather-main"><span class="finland-weather-icon" aria-hidden="true">'+condition.icon+'</span><div><div class="finland-temperature">'+weather.temperature(record)+' <span class="finland-weather-copy">'+esc(label)+'</span></div>'+station+'</div><div class="finland-weather-facts">Wind '+wind+'<br>Humidity '+humidity+'</div></div><div class="finland-weather-credit"><span id="finland-weather-updated">'+esc(time+failed)+'</span><a href="'+weather.reportUrl(city.id)+'" target="_blank" rel="noreferrer">FMI station data · CC BY 4.0</a></div>';
+  }
+  function refreshStatusContent() {
+    const content = document.getElementById("finland-weather-content");
+    if (content) content.innerHTML = stationMarkup(cityNow());
   }
   function updateClock(){
     const clock=document.getElementById("finland-clock");if(!clock)return;
@@ -270,72 +252,77 @@
     const tz=document.getElementById("finland-timezone");if(tz)tz.textContent=zone+" · "+HELSINKI_ZONE;
     const date=document.getElementById("finland-date");if(date)date.textContent=cityNow().name+" · "+formattedHelsinkiDate(now);
   }
-  async function loadWeather(force=false){
-    if(weatherRequest)return weatherRequest;
-    const city=cityNow(),fresh=cachedWeather?.cityId===city.id&&Date.now()-Number(cachedWeather.updatedAt||0)<15*60*1000;
-    if(!force&&fresh){refreshStatusContent();return}
-    weatherRequest=(async()=>{
-      try{
-        const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
-        const params=new URLSearchParams({latitude:String(city.lat),longitude:String(city.lon),current:"temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m",timezone:HELSINKI_ZONE});
-        const response=await fetch("https://api.open-meteo.com/v1/forecast?"+params.toString(),{signal:controller.signal,cache:"no-store"});
-        clearTimeout(timeout);
-        if(!response.ok)throw new Error("Weather service returned "+response.status);
-        const data=await response.json();
-        if(!data.current)throw new Error("Weather data is not available right now");
-        cachedWeather={cityId:city.id,current:data.current,updatedAt:Date.now()};
-        localStorage.setItem(weatherKey,JSON.stringify(cachedWeather));
-        lastWeatherMessage="";
-      }catch(error){lastWeatherMessage=cachedWeather?.cityId===city.id?"Showing the latest saved weather":(error?.name==="AbortError"?"Weather update timed out":"Weather temporarily unavailable")}
-      finally{weatherRequest=null;refreshStatusContent()}
-    })();
-    return weatherRequest;
+  async function loadWeather(force = false) {
+    if (!document.getElementById("finland-status")) return;
+    if (document.getElementById("finland-regional-weather")?.open) return loadRegionalWeather(force);
+    const city = cityNow();
+    if (cityWeatherRequests.has(city.id)) return;
+    cityWeatherRequests.add(city.id);
+    failedWeather.delete(city.id);
+    refreshStatusContent();
+    try {
+      const observations = await weather.refresh([city.id]);
+      if (!observations[city.id]) failedWeather.add(city.id);
+    } catch (_) {
+      failedWeather.add(city.id);
+    } finally {
+      cityWeatherRequests.delete(city.id);
+      refreshStatusContent();
+    }
   }
-  function regionalWeatherFresh(){return Array.isArray(cachedRegionalWeather?.cities)&&cachedRegionalWeather.cities.length===cities.length&&Date.now()-Number(cachedRegionalWeather.updatedAt||0)<15*60*1000}
-  function regionalWeatherPanelMarkup(){
-    const cached=Array.isArray(cachedRegionalWeather?.cities)?cachedRegionalWeather.cities:[];
-    const hasData=cached.length===cities.length,selected=cityNow().id;
-    const cards=cities.map((city,index)=>{
-      const current=hasData?cached[index]?.current:null,valid=Number.isFinite(Number(current?.temperature_2m))&&Number.isFinite(Number(current?.weather_code));
-      const condition=valid?weatherLabel(Number(current.weather_code)):null;
-      const accessible=valid?city.name+", "+city.region+": "+Math.round(Number(current.temperature_2m))+" degrees, "+condition[0]+". Select this city for the main weather panel.":city.name+", "+city.region+": weather is unavailable.";
-      return '<button class="finland-regional-weather-city '+(selected===city.id?"is-selected":"")+'" type="button" data-regional-weather-city="'+city.id+'" aria-pressed="'+(selected===city.id)+'" aria-label="'+esc(accessible)+'" '+(valid?"":"disabled")+'><span class="finland-regional-weather-city-top"><strong>'+esc(city.name)+'</strong><span aria-hidden="true">'+(valid?condition[1]:"·")+'</span></span><small>'+esc(city.region)+'</small><span class="finland-regional-weather-city-bottom"><b>'+(valid?Math.round(Number(current.temperature_2m))+"°":"—")+'</b><span>'+(valid?esc(condition[0]):"Not loaded")+'</span></span></button>';
+  function regionalWeatherPanelMarkup() {
+    const selected = cityNow().id;
+    const cards = cities.map(city => {
+      const record = weather.current(city.id);
+      const condition = weather.conditions(record);
+      const label = !record && regionalWeatherRequest ? "Loading…" : condition.label;
+      const temperature = weather.temperature(record);
+      const time = record ? weather.time(record.at) : "";
+      const accessible = [city.name, city.region, temperature, label, record?.station, time].filter(Boolean).join(", ");
+      return '<button class="finland-regional-weather-city '+(selected===city.id?"is-selected":"")+'" type="button" data-regional-weather-city="'+city.id+'" aria-pressed="'+(selected===city.id)+'" aria-label="'+esc(accessible)+'"><span class="finland-regional-weather-city-top"><strong>'+esc(city.name)+'</strong><span aria-hidden="true">'+condition.icon+'</span></span><small>'+esc(city.region)+'</small><span class="finland-regional-weather-city-bottom"><b>'+temperature+'</b><span>'+esc(label)+'</span></span>' +
+        (record ? '<small class="finland-observation-time">' + esc(time + " · " + record.station) + '</small>' : '') + '</button>';
     }).join("");
-    const status=regionalWeatherMessage||(hasData?localUpdated(cachedRegionalWeather.updatedAt):"Open this panel to load current conditions for all 19 regional cities.");
-    return '<div class="finland-regional-weather-intro"><p>Model-based current conditions at one representative city in each statistical region. These points do not describe every municipality.</p><span id="finland-regional-weather-status" role="status" aria-live="polite">'+esc(status)+'</span></div><div class="finland-regional-weather-grid" role="group" aria-label="Current model weather at representative cities in all 19 Finnish regions">'+cards+'</div><div class="finland-regional-weather-footer"><small>Open-Meteo model data · Updated in Finland local time</small><button type="button" data-regional-weather-refresh>Refresh all regions ↻</button></div>';
+    return '<div class="finland-regional-weather-intro"><p>One representative station per region. Observation times are shown in Finland local time.</p><span role="status">'+esc(regionalWeatherStatus())+'</span></div><div class="finland-regional-weather-grid" role="group" aria-label="Weather station observations for Finland’s 19 regions">'+cards+'</div><div class="finland-regional-weather-footer"><small><a href="https://en.ilmatieteenlaitos.fi/open-data" target="_blank" rel="noreferrer">Finnish Meteorological Institute · CC BY 4.0</a></small><button type="button" data-regional-weather-refresh>Refresh all regions ↻</button></div>';
   }
-  function refreshRegionalWeatherView(){
-    const details=document.getElementById("finland-regional-weather");if(!details)return;
-    const summaryStatus=details.querySelector("#finland-regional-weather-summary-status");
-    if(summaryStatus)summaryStatus.textContent=regionalWeatherMessage||(cachedRegionalWeather?.updatedAt?localUpdated(cachedRegionalWeather.updatedAt):"19 regional cities");
-    const panel=details.querySelector("#finland-regional-weather-panel");
-    if(panel)panel.innerHTML=regionalWeatherPanelMarkup();
+  function regionalWeatherStatus() {
+    if (regionalWeatherRequest) return "Checking stations…";
+    const count = cities.filter(city => weather.current(city.id)).length;
+    const issue = failedWeather.size === cities.length ? "Refresh unavailable · " : "";
+    return issue + count + " of " + cities.length + " stations reporting";
   }
-  async function loadRegionalWeather(force=false){
-    if(regionalWeatherRequest)return regionalWeatherRequest;
-    if(!force&&regionalWeatherFresh()){regionalWeatherMessage="";refreshRegionalWeatherView();return}
-    regionalWeatherMessage=cachedRegionalWeather?.cities?.length===cities.length?"Refreshing current regional conditions…":"Loading current conditions for all 19 regional cities…";
+  function refreshRegionalWeatherView() {
+    const summary = document.getElementById("finland-regional-weather-summary-status");
+    const panel = document.getElementById("finland-regional-weather-panel");
+    if (summary) summary.textContent = regionalWeatherStatus();
+    if (!panel) return;
+    const focused = panel.contains(document.activeElement) ? document.activeElement : null;
+    const city = focused?.dataset.regionalWeatherCity;
+    const refresh = focused?.hasAttribute("data-regional-weather-refresh");
+    panel.innerHTML = regionalWeatherPanelMarkup();
+    if (city) panel.querySelector('[data-regional-weather-city="' + city + '"]')?.focus({preventScroll:true});
+    if (refresh) panel.querySelector("[data-regional-weather-refresh]")?.focus({preventScroll:true});
+  }
+  function loadRegionalWeather(force = false) {
+    if (regionalWeatherRequest) return regionalWeatherRequest;
+    if (!force && cities.every(city => weather.current(city.id) && Date.now() - weather.current(city.id).at < weather.refreshMs)) {
+      refreshStatusContent();
+      refreshRegionalWeatherView();
+      return;
+    }
+    regionalWeatherRequest = weather.refresh(cities.map(city => city.id))
+      .then(observations => {
+        for (const city of cities) {
+          if (observations[city.id]) failedWeather.delete(city.id);
+          else failedWeather.add(city.id);
+        }
+      })
+      .catch(() => cities.forEach(city => failedWeather.add(city.id)))
+      .finally(() => {
+        regionalWeatherRequest = null;
+        refreshStatusContent();
+        refreshRegionalWeatherView();
+      });
     refreshRegionalWeatherView();
-    regionalWeatherRequest=(async()=>{
-      try{
-        const params=new URLSearchParams({latitude:cities.map(city=>String(city.lat)).join(","),longitude:cities.map(city=>String(city.lon)).join(","),current:"temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m",timezone:cities.map(()=>HELSINKI_ZONE).join(",")});
-        const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),18000);
-        const response=await fetch("https://api.open-meteo.com/v1/forecast?"+params.toString(),{signal:controller.signal,cache:"no-store"});
-        clearTimeout(timeout);
-        if(!response.ok)throw new Error("Weather service returned "+response.status);
-        const data=await response.json(),locations=Array.isArray(data)?data:[data];
-        if(locations.length!==cities.length)throw new Error("Weather service returned an incomplete regional list");
-        const readings=locations.map((location,index)=>({id:cities[index].id,current:location?.current||null}));
-        if(readings.some(item=>!Number.isFinite(Number(item.current?.temperature_2m))||!Number.isFinite(Number(item.current?.weather_code))))throw new Error("The regional weather response was incomplete");
-        cachedRegionalWeather={cities:readings,updatedAt:Date.now()};
-        localStorage.setItem(regionalWeatherKey,JSON.stringify(cachedRegionalWeather));
-        regionalWeatherMessage="";
-        const selected=cityNow(),selectedReading=readings.find(item=>item.id===selected.id)?.current;
-        if(selectedReading){cachedWeather={cityId:selected.id,current:selectedReading,updatedAt:cachedRegionalWeather.updatedAt};localStorage.setItem(weatherKey,JSON.stringify(cachedWeather));lastWeatherMessage="";refreshStatusContent()}
-      }catch(error){
-        regionalWeatherMessage=cachedRegionalWeather?.cities?.length===cities.length?"Refresh unavailable · showing saved readings from "+localUpdated(cachedRegionalWeather.updatedAt):(error?.name==="AbortError"?"Regional weather update timed out. Try again.":"Regional weather is temporarily unavailable. Try again.");
-      }finally{regionalWeatherRequest=null;refreshRegionalWeatherView()}
-    })();
     return regionalWeatherRequest;
   }
   function dailyVocabulary(includeFrequency=true){
@@ -1767,10 +1754,10 @@
       const regional=document.createElement("details");regional.className="finland-regional-weather";regional.id="finland-regional-weather";
       const showAllRegions=localStorage.getItem("kielo-regional-weather-open")!=="false";
       regional.open=showAllRegions;
-      regional.innerHTML='<summary><span><strong>Weather across all 19 regions</strong><small>Current model conditions · one representative city per region</small></span><span class="finland-regional-weather-summary-status" id="finland-regional-weather-summary-status">'+esc(cachedRegionalWeather?.updatedAt?localUpdated(cachedRegionalWeather.updatedAt):"19 regional cities")+'</span><span class="finland-regional-weather-chevron" aria-hidden="true">⌄</span></summary><div id="finland-regional-weather-panel">'+regionalWeatherPanelMarkup()+'</div>';
+      regional.innerHTML='<summary><span><strong>Weather across all 19 regions</strong><small>FMI observations · one station per region</small></span><span class="finland-regional-weather-summary-status" id="finland-regional-weather-summary-status">'+esc(regionalWeatherStatus())+'</span><span class="finland-regional-weather-chevron" aria-hidden="true">⌄</span></summary><div id="finland-regional-weather-panel">'+regionalWeatherPanelMarkup()+'</div>';
       regional.addEventListener("toggle",()=>{localStorage.setItem("kielo-regional-weather-open",String(regional.open));if(regional.open)loadRegionalWeather()});
       page.querySelector("#finland-status")?.insertAdjacentElement("afterend",regional);
-      if(showAllRegions)loadRegionalWeather();
+      loadWeather();
     }
     if(!page.querySelector(".finland-daily-promo")){
       const promo=document.createElement("section");promo.className="finland-daily-promo";
@@ -1962,16 +1949,13 @@
     if(regionalChoice){
       const city=cities.find(item=>item.id===regionalChoice.dataset.regionalWeatherCity);if(!city)return;
       localStorage.setItem(cityKey,city.id);
-      const current=regionalWeatherFresh()?cachedRegionalWeather?.cities?.find(item=>item.id===city.id)?.current:null;
-      cachedWeather=current?{cityId:city.id,current,updatedAt:cachedRegionalWeather.updatedAt}:null;
-      lastWeatherMessage=current?"":"Loading current conditions…";
       const citySelect=document.getElementById("finland-city");if(citySelect)citySelect.value=city.id;
       updateClock();refreshStatusContent();refreshRegionalWeatherView();
-      if(!current)loadWeather(true);
+      if (!weather.current(city.id)) loadWeather(true);
       document.querySelector('[data-regional-weather-city="'+city.id+'"]')?.focus({preventScroll:true});return;
     }
     const refresh=event.target.closest("[data-weather-refresh]");
-    if(refresh){loadWeather(true);if(document.getElementById("finland-regional-weather")?.open)loadRegionalWeather(true);return}
+    if(refresh){loadWeather(true);return}
   },true);
   document.addEventListener("click",event=>{
     const mapRetry=event.target.closest("[data-region-map-retry]");
@@ -1991,9 +1975,9 @@
     const weatherChoice=event.target.closest("[data-directory-weather]");
     if(weatherChoice){
       const city=cities.find(item=>item.id===weatherChoice.dataset.directoryWeather);if(!city)return;
-      localStorage.setItem(cityKey,city.id);const regionalCurrent=regionalWeatherFresh()?cachedRegionalWeather?.cities?.find(item=>item.id===city.id)?.current:null;cachedWeather=regionalCurrent?{cityId:city.id,current:regionalCurrent,updatedAt:cachedRegionalWeather.updatedAt}:null;lastWeatherMessage=regionalCurrent?"":"Loading current conditions…";
+      localStorage.setItem(cityKey,city.id);
       const citySelect=document.getElementById("finland-city");if(citySelect)citySelect.value=city.id;
-      updateClock();refreshStatusContent();refreshRegionalWeatherView();if(!regionalCurrent)loadWeather(true);
+      updateClock();refreshStatusContent();refreshRegionalWeatherView();if (!weather.current(cityNow().id)) loadWeather(true);
       const status=weatherChoice.closest(".finland-region-directory-detail")?.querySelector("[data-region-weather-status]");if(status)status.textContent="Home weather city set to "+city.name+". Open Home to see its current conditions.";return;
     }
   },true);
@@ -2022,8 +2006,8 @@
       if(isDailyGoalTarget(target)){localStorage.setItem(dailyTargetKey,String(target));renderDaily();document.getElementById("finland-daily-target")?.focus({preventScroll:true})}
     }
     if(event.target?.id==="finland-city"){
-      localStorage.setItem(cityKey,event.target.value);const regionalCurrent=regionalWeatherFresh()?cachedRegionalWeather?.cities?.find(item=>item.id===event.target.value)?.current:null;cachedWeather=regionalCurrent?{cityId:event.target.value,current:regionalCurrent,updatedAt:cachedRegionalWeather.updatedAt}:null;lastWeatherMessage=regionalCurrent?"":"Loading current conditions…";
-      updateClock();refreshStatusContent();refreshRegionalWeatherView();if(!regionalCurrent)loadWeather(true);
+      localStorage.setItem(cityKey,event.target.value);
+      updateClock();refreshStatusContent();refreshRegionalWeatherView();if (!weather.current(cityNow().id)) loadWeather(true);
     }
     if(event.target?.id==="finnish-neural-voice"){localStorage.setItem("kielo-neural-voice",event.target.value);setVoiceSelection()}
     if(event.target?.id==="finnish-voice-select"){
@@ -2071,8 +2055,6 @@
     const voice=document.getElementById("finnish-voice-select");
     if(voice){voice.innerHTML=voiceOptions();setVoiceSelection()}
   });
-  const initialCity=cityNow(),savedWeather=cachedWeather;
-  if(savedWeather?.cityId===initialCity.id)refreshStatusContent();
-  loadWeather(false);
-  window.setInterval(()=>{loadWeather(false);if(document.getElementById("finland-regional-weather")?.open)loadRegionalWeather(false)},15*60*1000);
+  window.setInterval(() => { if (!document.hidden) loadWeather(); }, weather.refreshMs);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) loadWeather(); });
 })();

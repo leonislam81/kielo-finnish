@@ -4,27 +4,30 @@
   const HELSINKI_ZONE="Europe/Helsinki";
   const LANGUAGE_KEY="kielo-site-language-v1";
   const CITY_KEY="kielo-finland-city-v1";
-  const WEATHER_KEY="kielo-finland-weather-v1";
+  const weather = window.KieloStationWeather;
+  let weatherLoading = false;
+  let weatherFailed = false;
+  let weatherGeneration = 0;
   const cities=[
-    {id:"helsinki",name:"Helsinki",region:"Uusimaa",fiRegion:"Uusimaa",lat:60.16952,lon:24.93545},
-    {id:"turku",name:"Turku",region:"Southwest Finland",fiRegion:"Varsinais-Suomi",lat:60.45148,lon:22.26869},
-    {id:"pori",name:"Pori",region:"Satakunta",fiRegion:"Satakunta",lat:61.48072,lon:21.78518},
-    {id:"hamenlinna",name:"Hämeenlinna",region:"Kanta-Häme",fiRegion:"Kanta-Häme",lat:60.99596,lon:24.46434},
-    {id:"tampere",name:"Tampere",region:"Pirkanmaa",fiRegion:"Pirkanmaa",lat:61.49911,lon:23.78712},
-    {id:"lahti",name:"Lahti",region:"Päijät-Häme",fiRegion:"Päijät-Häme",lat:60.98267,lon:25.66151},
-    {id:"kotka",name:"Kotka",region:"Kymenlaakso",fiRegion:"Kymenlaakso",lat:60.46640,lon:26.94582},
-    {id:"lappeenranta",name:"Lappeenranta",region:"South Karelia",fiRegion:"Etelä-Karjala",lat:61.05871,lon:28.18871},
-    {id:"mikkeli",name:"Mikkeli",region:"South Savo",fiRegion:"Etelä-Savo",lat:61.68857,lon:27.27227},
-    {id:"kuopio",name:"Kuopio",region:"North Savo",fiRegion:"Pohjois-Savo",lat:62.89238,lon:27.67703},
-    {id:"joensuu",name:"Joensuu",region:"North Karelia",fiRegion:"Pohjois-Karjala",lat:62.60118,lon:29.76316},
-    {id:"jyvaskyla",name:"Jyväskylä",region:"Central Finland",fiRegion:"Keski-Suomi",lat:62.24147,lon:25.72088},
-    {id:"seinajoki",name:"Seinäjoki",region:"South Ostrobothnia",fiRegion:"Etelä-Pohjanmaa",lat:62.79446,lon:22.82822},
-    {id:"vaasa",name:"Vaasa",region:"Ostrobothnia",fiRegion:"Pohjanmaa",lat:63.09600,lon:21.61577},
-    {id:"kokkola",name:"Kokkola",region:"Central Ostrobothnia",fiRegion:"Keski-Pohjanmaa",lat:63.83847,lon:23.13066},
-    {id:"oulu",name:"Oulu",region:"North Ostrobothnia",fiRegion:"Pohjois-Pohjanmaa",lat:65.01236,lon:25.46816},
-    {id:"kajaani",name:"Kajaani",region:"Kainuu",fiRegion:"Kainuu",lat:64.22728,lon:27.72846},
-    {id:"rovaniemi",name:"Rovaniemi",region:"Lapland",fiRegion:"Lappi",lat:66.49897,lon:25.68867},
-    {id:"mariehamn",name:"Mariehamn",region:"Åland",fiRegion:"Ahvenanmaa",lat:60.09726,lon:19.93481}
+    {id:"helsinki",name:"Helsinki",region:"Uusimaa",fiRegion:"Uusimaa"},
+    {id:"turku",name:"Turku",region:"Southwest Finland",fiRegion:"Varsinais-Suomi"},
+    {id:"pori",name:"Pori",region:"Satakunta",fiRegion:"Satakunta"},
+    {id:"hamenlinna",name:"Hämeenlinna",region:"Kanta-Häme",fiRegion:"Kanta-Häme"},
+    {id:"tampere",name:"Tampere",region:"Pirkanmaa",fiRegion:"Pirkanmaa"},
+    {id:"lahti",name:"Lahti",region:"Päijät-Häme",fiRegion:"Päijät-Häme"},
+    {id:"kotka",name:"Kotka",region:"Kymenlaakso",fiRegion:"Kymenlaakso"},
+    {id:"lappeenranta",name:"Lappeenranta",region:"South Karelia",fiRegion:"Etelä-Karjala"},
+    {id:"mikkeli",name:"Mikkeli",region:"South Savo",fiRegion:"Etelä-Savo"},
+    {id:"kuopio",name:"Kuopio",region:"North Savo",fiRegion:"Pohjois-Savo"},
+    {id:"joensuu",name:"Joensuu",region:"North Karelia",fiRegion:"Pohjois-Karjala"},
+    {id:"jyvaskyla",name:"Jyväskylä",region:"Central Finland",fiRegion:"Keski-Suomi"},
+    {id:"seinajoki",name:"Seinäjoki",region:"South Ostrobothnia",fiRegion:"Etelä-Pohjanmaa"},
+    {id:"vaasa",name:"Vaasa",region:"Ostrobothnia",fiRegion:"Pohjanmaa"},
+    {id:"kokkola",name:"Kokkola",region:"Central Ostrobothnia",fiRegion:"Keski-Pohjanmaa"},
+    {id:"oulu",name:"Oulu",region:"North Ostrobothnia",fiRegion:"Pohjois-Pohjanmaa"},
+    {id:"kajaani",name:"Kajaani",region:"Kainuu",fiRegion:"Kainuu"},
+    {id:"rovaniemi",name:"Rovaniemi",region:"Lapland",fiRegion:"Lappi"},
+    {id:"mariehamn",name:"Mariehamn",region:"Åland",fiRegion:"Ahvenanmaa"}
   ];
   const words=[
     {fi:"tervetuloa",en:"welcome",fiMeaning:"tervetuloa"},
@@ -50,9 +53,9 @@
     [".mobile-menu a:nth-child(4)","Life in Finland","Elämä Suomessa"],
     [".mobile-menu a:nth-child(5)","Explore Finland","Tutustu Suomeen"],
     [".now-inner .now-card:first-child .now-label","Finland local time","Suomen paikallisaika"],
-    ["#weather-label","Current weather","Sää nyt"],
+    ["#weather-label","Station weather","Säähavainnot"],
     ["#phrase-support","A warm welcome to Finland.","Lämmin tervetulotoivotus Suomeen."],
-    [".weather-credit","Weather by","Sää:"],
+    ["#weather-source","FMI station data · CC BY 4.0","Ilmatieteen laitos · CC BY 4.0"],
     [".search-field label","Search Finnish words, jobs, study, and life in Finland","Hae suomen sanoja, työtä, opintoja ja elämää Suomessa"],
     ["#global-search","Search Finnish, jobs, study, life in Finland…","Hae suomea, työtä, opintoja ja elämää Suomessa…","placeholder"],
     [".hero .eyebrow span:nth-child(2)","LEARN · WORK · LIVE · BELONG","OPI · TYÖSKENTELE · ELÄ · KUULU YHTEISÖÖN"],
@@ -241,78 +244,46 @@
     date.textContent="Helsinki · "+dateText;
   }
 
-  function cachedWeather(){try{return JSON.parse(safeGet(WEATHER_KEY)||"null")}catch(_error){return null}}
   function selectedCity(){return cities.find(city=>city.id===safeGet(CITY_KEY))||cities[0]}
-  function weatherText(code){
-    const finnish=document.documentElement.lang==="fi";
-    if(code===0)return [finnish?"Selkeää":"Clear sky","☀️"];
-    if(code===1)return [finnish?"Enimmäkseen selkeää":"Mostly clear","🌤️"];
-    if(code===2)return [finnish?"Puolipilvistä":"Partly cloudy","⛅"];
-    if(code===3)return [finnish?"Pilvistä":"Overcast","☁️"];
-    if(code===45||code===48)return [finnish?"Sumua":"Fog","🌫️"];
-    if(code>=51&&code<=57)return [finnish?"Tihkusadetta":"Drizzle","🌦️"];
-    if(code>=61&&code<=67)return [finnish?"Sadetta":"Rain","🌧️"];
-    if(code>=71&&code<=77)return [finnish?"Lumisadetta":"Snow","🌨️"];
-    if(code>=80&&code<=82)return [finnish?"Sadekuuroja":"Rain showers","🌧️"];
-    if(code>=85&&code<=86)return [finnish?"Lumikuuroja":"Snow showers","🌨️"];
-    if(code>=95)return [finnish?"Ukkosta":"Thunderstorm","⛈️"];
-    return [finnish?"Sää nyt":"Current conditions","🌤️"];
-  }
-  function updateWeatherView(){
-    const select=document.getElementById("weather-city"),city=cities.find(item=>item.id===select?.value)||selectedCity();
-    if(select&&select.value!==city.id)select.value=city.id;
-    const record=cachedWeather(),valid=record?.cityId===city.id&&record.current;
-    const current=valid?record.current:null,condition=current?weatherText(Number(current.weather_code)):null;
-    const temp=document.getElementById("weather-temp"),summary=document.getElementById("weather-condition"),wind=document.getElementById("weather-wind"),updated=document.getElementById("weather-updated");
-    const lang=document.documentElement.lang==="fi";
-    if(temp)temp.textContent=current?Math.round(Number(current.temperature_2m))+"°C":"—°C";
-    if(summary)summary.textContent=current?condition[0]:(lang?"Haetaan säätietoja…":"Loading conditions…");
-    if(wind)wind.textContent=current?(lang?"Tuntuu "+Math.round(Number(current.apparent_temperature))+"° · Tuuli "+Math.round(Number(current.wind_speed_10m))+" km/h":"Feels like "+Math.round(Number(current.apparent_temperature))+"° · Wind "+Math.round(Number(current.wind_speed_10m))+" km/h"):(lang?"Suomi · ajantasaiset olosuhteet":"Finland · current conditions");
-    if(updated){
-      if(record?.updatedAt&&record.cityId===city.id){
-        const time=new Intl.DateTimeFormat("en-US",{timeZone:HELSINKI_ZONE,hour:"numeric",minute:"2-digit",hourCycle:"h12"}).format(new Date(record.updatedAt));
-        updated.textContent=lang?"Päivitetty "+time+" Suomen aikaa":"Updated "+time+" Finland time";
-      }else updated.textContent=lang?"Säätiedot päivittyvät…":"Updating from the selected region…";
-    }
+
+  function updateWeatherView() {
+    const city = selectedCity();
+    const record = weather.current(city.id);
+    const fi = document.documentElement.lang === "fi";
+    const condition = weather.conditions(record, fi);
+    document.getElementById("weather-temp").textContent = weather.temperature(record, fi);
+    document.getElementById("weather-condition").textContent = record ? condition.label :
+      weatherLoading ? (fi ? "Haetaan säähavaintoja…" : "Loading station data…") : condition.label;
+    const wind = record?.wind;
+    document.getElementById("weather-wind").textContent = record && wind != null ?
+      (fi ? "Tuuli " : "Wind ") + Math.round(wind * 3.6) + " km/h" : "";
+    const time = record ? weather.time(record.at, fi) : "";
+    const updated = document.getElementById("weather-updated");
+    updated.textContent = record ? record.station + " · " + (fi ? "Havaittu " : "Observed ") + time + (fi ? " Suomen aikaa" : " Finland time") : "";
+    if (record && weatherFailed) updated.textContent += fi ? " · Päivitys epäonnistui" : " · Refresh unavailable";
+    document.getElementById("weather-source").href = weather.reportUrl(city.id);
   }
 
-  let weatherRequest=null,weatherAbort=null;
-  async function loadWeather(force){
-    const city=selectedCity(),record=cachedWeather(),fresh=record?.cityId===city.id&&Date.now()-Number(record.updatedAt||0)<15*60*1000;
+  async function loadWeather() {
+    const generation = ++weatherGeneration;
+    const city = selectedCity();
+    const refresh = document.getElementById("weather-refresh");
+    weatherLoading = true;
+    weatherFailed = false;
+    refresh.disabled = true;
     updateWeatherView();
-    if(weatherRequest&&!force)return weatherRequest;
-    if(fresh&&!force)return;
-    if(weatherAbort)weatherAbort.abort();
-    weatherAbort=new AbortController();
-    const controller=weatherAbort;
-    let timeout=0;
-    const refresh=document.getElementById("weather-refresh");
-    if(refresh)refresh.disabled=true;
-    weatherRequest=(async()=>{
-      try{
-        const params=new URLSearchParams({latitude:String(city.lat),longitude:String(city.lon),current:"temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m",timezone:HELSINKI_ZONE});
-        timeout=window.setTimeout(()=>controller.abort(),12000);
-        const response=await fetch("https://api.open-meteo.com/v1/forecast?"+params.toString(),{signal:controller.signal,cache:"no-store"});
-        window.clearTimeout(timeout);
-        if(!response.ok)throw new Error("Weather service unavailable");
-        const data=await response.json();
-        if(!data.current||selectedCity().id!==city.id)return;
-        safeSet(WEATHER_KEY,JSON.stringify({cityId:city.id,current:data.current,updatedAt:Date.now()}));
-      }catch(_error){
-        const latest=cachedWeather();
-        const condition=document.getElementById("weather-condition");
-        if(latest?.cityId!==city.id&&condition)condition.textContent=document.documentElement.lang==="fi"?"Säätietoa ei juuri nyt saada":"Weather temporarily unavailable";
-      }finally{
-        window.clearTimeout(timeout);
-        if(weatherAbort===controller){
-          weatherAbort=null;
-          weatherRequest=null;
-          if(refresh)refresh.disabled=false;
-          updateWeatherView();
-        }
+    try {
+      const observations = await weather.refresh([city.id]);
+      if (generation === weatherGeneration) weatherFailed = !observations[city.id];
+    } catch (_) {
+      if (generation === weatherGeneration) weatherFailed = true;
+    } finally {
+      if (generation === weatherGeneration) {
+        weatherLoading = false;
+        refresh.disabled = false;
+        updateWeatherView();
       }
-    })();
-    return weatherRequest;
+    }
   }
 
   function updateDailyWord(){
@@ -334,12 +305,13 @@
   const languageSelect=document.getElementById("ui-language");
   const savedLanguage=safeGet(LANGUAGE_KEY)==="fi"?"fi":"en";
   applyLanguage(savedLanguage);
-  if(languageSelect)languageSelect.addEventListener("change",event=>{applyLanguage(event.target.value);updateDailyWord();loadWeather(false)});
+  if(languageSelect)languageSelect.addEventListener("change",event=>{applyLanguage(event.target.value);updateDailyWord()});
   updateDailyWord();
   updateClock();
   window.setInterval(updateClock,1000);
-  window.setInterval(()=>loadWeather(false),15*60*1000);
-  loadWeather(false);
+  window.setInterval(() => { if (!document.hidden) loadWeather(); }, weather.refreshMs);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) loadWeather(); });
+  loadWeather();
 
   const citySelect=document.getElementById("weather-city");
   if(citySelect){
@@ -348,10 +320,10 @@
       safeSet(CITY_KEY,citySelect.value);
       updateClock();
       updateWeatherView();
-      loadWeather(true);
+      loadWeather();
     });
   }
-  document.getElementById("weather-refresh")?.addEventListener("click",()=>loadWeather(true));
+  document.getElementById("weather-refresh")?.addEventListener("click",()=>loadWeather());
   document.querySelector(".listen-button")?.addEventListener("click",playPhrase);
 
   const menuButton=document.querySelector(".menu-toggle"),mobileMenu=document.querySelector(".mobile-menu");

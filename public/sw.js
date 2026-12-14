@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME="kielo-offline-v173";
+const CACHE_NAME="kielo-offline-v174";
 const SCOPE_URL=new URL(self.registration.scope);
 const OFFLINE_PAGE=new URL("index.html",SCOPE_URL).href;
 const ASSET_PATHS=[
@@ -15,14 +15,15 @@ const ASSET_PATHS=[
   "housing.html",
   "housing-page.js?v=1",
   "housing-page.css",
-  "homepage.css?v=layoutfix7",
+  "homepage.css?v=station-weather",
   "jobs.css?v=font12",
   "cv-builder.css?v=layoutfix4",
   "jobs.js?v=7",
   "jobs-guide.js?v=2",
   "jobs-workspace.js?v=3",
   "cv-builder.js?v=5",
-  "homepage.js?v=2",
+  "station-weather.js?v=1",
+  "homepage.js?v=3",
   "manifest.webmanifest",
   "styles.css?v=layoutfix1",
   "accessibility.css?v=font12",
@@ -38,7 +39,7 @@ const ASSET_PATHS=[
   "pwa.css?v=font12",
   "backup.css?v=font12",
   "rhythm.css?v=font12",
-  "redesign.css?v=layoutfix2",
+  "redesign.css?v=station-weather",
   "holidays.css?v=font12",
   "finnish-keys.css?v=font12",
   "finland-design.css?v=font12",
@@ -55,7 +56,7 @@ const ASSET_PATHS=[
   "supertonic-speech.js?v=19",
   "supertonic-helper.js?v=5",
   "app.js?v=92",
-  "redesign.js?v=100",
+  "redesign.js?v=101",
   "finland-design.js",
   "images/kielo-cover.webp",
   "images/kielo-mark.svg",
