@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME="kielo-offline-v177";
+const CACHE_NAME="kielo-offline-v178";
 const SCOPE_URL=new URL(self.registration.scope);
 const OFFLINE_PAGE=new URL("index.html",SCOPE_URL).href;
 const PAGE_ALIASES=new Map([
@@ -27,6 +27,7 @@ const ASSET_PATHS=[
   "jobs-workspace.js?v=3",
   "cv-builder.js?v=6",
   "kielo-navigation.css?v=1",
+  "playful.css?v=1",
   "station-weather.js?v=1",
   "homepage.js?v=3",
   "manifest.webmanifest",
@@ -60,14 +61,17 @@ const ASSET_PATHS=[
   "grammar-cases.js?v=1",
   "supertonic-speech.js?v=19",
   "supertonic-helper.js?v=5",
-  "app.js?v=94",
-  "redesign.js?v=103",
+  "app.js?v=95",
+  "redesign.js?v=104",
   "finland-design.js",
   "learning-centre-polish.js?v=2",
   "images/kielo-cover-560.webp",
   "images/kielo-cover-840.webp",
   "images/kielo-cover.webp",
   "images/kielo-mark.svg",
+  "images/kielo-mascot.svg",
+  "images/kielo-lake.svg",
+  "images/kielo-lake-view.svg",
   "images/kielo-icon-192.png",
   "images/kielo-icon-512.png"
 ];

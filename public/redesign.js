@@ -1764,7 +1764,7 @@
   function enhanceHome(){
     const page=document.getElementById("page-content");
     if(!page?.querySelector(".welcome-row"))return;
-    if(!page.querySelector("#finland-status"))page.insertAdjacentHTML("afterbegin",statusMarkup());
+    if(!page.querySelector("#finland-status"))page.insertAdjacentHTML("beforeend",statusMarkup());
     if(!page.querySelector("#finland-regional-weather")){
       const regional=document.createElement("details");regional.className="finland-regional-weather";regional.id="finland-regional-weather";
       const showAllRegions=localStorage.getItem("kielo-regional-weather-open")!=="false";
