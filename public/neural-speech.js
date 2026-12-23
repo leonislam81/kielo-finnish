@@ -1,5 +1,5 @@
 (() => {
-  const SITE_API = "https://kielo-finnish.openmoss1.chatgpt.site";
+  const SITE_API = "https://kielo-finnish.leonislam810.chatgpt.site";
   const VOICE_CACHE_LIMIT = 40;
   // Keep a browser that never starts speech from delaying the Finnish fallback
   // for a full second. Working device voices still get a short chance to start.
