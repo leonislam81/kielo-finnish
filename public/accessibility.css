@@ -1,10 +1,10 @@
-.skip-link{position:fixed;z-index:1000;top:12px;left:12px;transform:translateY(calc(-100% - 18px));padding:10px 14px;border:2px solid #1e6655;border-radius:10px;background:#fff;color:#1d4f41;font-weight:750;box-shadow:0 8px 24px rgba(25,58,48,.18)}
-.skip-link:focus{transform:translateY(0);outline:3px solid #9abf9e;outline-offset:2px}
-.mobile-menu:focus-visible,.nav-link:focus-visible{outline:3px solid #78a287;outline-offset:2px;border-radius:9px}
+.skip-link{position:fixed;z-index:1000;top:12px;left:12px;transform:translateY(calc(-100% - 18px));padding:10px 14px;border:2px solid #124dd8;border-radius:10px;background:#fff;color:#0e3ca9;font-weight:750;box-shadow:0 8px 24px rgba(14,46,121,.18)}
+.skip-link:focus{transform:translateY(0);outline:3px solid #9fb7df;outline-offset:2px}
+.mobile-menu:focus-visible,.nav-link:focus-visible{outline:3px solid #7b9acb;outline-offset:2px;border-radius:9px}
 
 /* Keep every keyboard-operated control visible against Kielo's light and dark cards. */
 :where(a[href],button,[role="button"],input:not([type="hidden"]),select,textarea,summary,[tabindex]):focus-visible{
-  outline:3px solid #173f34;
+  outline:3px solid #0b3088;
   outline-offset:2px;
   box-shadow:0 0 0 5px #fff;
 }
@@ -33,7 +33,7 @@
   .topbar-actions{flex:0 0 auto;gap:5px}
   .help-language{gap:0}
   .help-language>span{display:none}
-  .language-toggle{padding:5px 7px;font-size:12px}
+  .language-toggle{padding:5px 7px;font-size:13px}
   .voice-shortcut{padding:7px}
   .pwa-install-button{padding:6px 7px}
 }

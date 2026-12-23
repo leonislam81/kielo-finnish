@@ -384,3 +384,25 @@ body > footer { background: var(--ink); color: #dbe5ff; }
   .path-intro .path-progress-label { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-mascot { animation: none; } }
+
+/* Learn: skill labs, dictionary, videos and the Finland Explorer */
+.finland-regional-weather > summary { background: #1258c0; }
+.finland-voice-sample > div > span, .finland-voice-sample span { color: #5a4a12; }
+.finland-voice-sample { border: 0; border-radius: 18px; background: #fff3cf; }
+:is(.grammar-card, .grammar-case-explorer, .writing-card, .speaking-card, .listening-hero, .spoken-lesson-card, .reading-story, .cafe-panel, .sound-quiz, .sound-pair-card, .finland-voice-settings-card, .finland-trail-overview, .finland-facts, .finland-daily-goal, .finland-meaning-tools, .finland-voice-tools, .finland-daily-quiz, .finland-video-card, .finland-dictionary-load, .season-card, .media-card, .finland-fact-card, .finland-trail-card, .sound-vowel-card, .conversation-scenario-card) { border: 2px solid var(--line); border-radius: 24px; box-shadow: 0 5px 0 var(--edge); }
+:is(.finland-voice-settings-card, .finland-dictionary-voice) .finland-voice-tools { border: 0; box-shadow: none; }
+.grammar-level-tab, .writing-level-tab, .speaking-level-tab, .listening-level-tab, .reading-level-tab, .vocab-level-tab, .grammar-case-group, .grammar-case-tab, .finland-group-button { border: 2px solid var(--edge); border-radius: 16px; background: #fff; color: var(--ink); font-weight: 800; }
+:is(.grammar-level-tab, .writing-level-tab, .speaking-level-tab, .listening-level-tab, .reading-level-tab, .vocab-level-tab, .grammar-case-group, .grammar-case-tab):is(.active, [aria-pressed=true], [aria-selected=true]) { border-color: var(--blue); background: #e4efff; box-shadow: 0 3px 0 var(--blue); }
+.finland-group-button:is(.active, [aria-pressed=true], [aria-current]) { border-color: var(--blue); background: var(--blue); color: #fff; }
+.grammar-choice, .listening-choice, .spoken-choice, .reading-choice, .cafe-choice, .grammar-case-choice, .writing-tile { min-height: 50px; border: 2px solid var(--edge); border-radius: 16px; color: var(--ink); font-size: 15px; font-weight: 800; box-shadow: 0 4px 0 var(--edge); }
+:is(.grammar-choice, .listening-choice, .spoken-choice, .reading-choice, .cafe-choice, .grammar-case-choice, .writing-tile):not(:disabled):active { transform: translateY(4px); box-shadow: none; }
+:is(.grammar-choice, .listening-choice, .spoken-choice, .reading-choice, .cafe-choice, .grammar-case-choice).correct { background: #d9f6e6; border-color: var(--leaf); box-shadow: 0 4px 0 var(--leaf); color: #0f5c37; }
+:is(.grammar-choice, .listening-choice, .spoken-choice, .reading-choice, .cafe-choice, .grammar-case-choice):is(.incorrect, .wrong) { background: #ffe3de; border-color: var(--coral); box-shadow: 0 4px 0 var(--coral); color: #8f2a1c; }
+.listening-play, .spoken-audio, .reading-audio { border: 0; border-radius: 16px; background: #e4efff; color: var(--green-dark); font-weight: 800; box-shadow: 0 4px 0 #a9c8f7; }
+.cafe-level-pill { border: 0; background: #fff0c2; color: #6b4b00; font-weight: 800; }
+.sound-vowel-card:nth-child(4n+1) { background: #e4efff; } .sound-vowel-card:nth-child(4n+2) { background: #ffe3de; }
+.sound-vowel-card:nth-child(4n+3) { background: #d9f6e6; } .sound-vowel-card:nth-child(4n) { background: #ece6ff; }
+.finland-trail-card:nth-child(4n+1) { background: #fff3cf; } .finland-trail-card:nth-child(4n+2) { background: #ffe3de; }
+.finland-trail-card:nth-child(4n+3) { background: #e4efff; } .finland-trail-card:nth-child(4n) { background: #d9f6e6; }
+.finland-video-hero, .finland-voice-studio-hero { border: 0; border-radius: 30px; background: #ece6ff; box-shadow: 0 6px 0 #c5b5f6; }
+.finland-video-hero h2, .finland-voice-studio-hero h2 { font: 800 clamp(28px, 3.4vw, 42px)/1.05 var(--heading); }
