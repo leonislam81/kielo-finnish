@@ -1,0 +1,166 @@
+/* Playful theme for Jobs, Study, Housing and Explore. Loaded after playful.css. */
+:root {
+  --pine2: #1258c0; --pine-2: #1258c0; --display: var(--heading); --blue-soft: #e4efff;
+  --ex-pine: #1d2b53; --ex-forest: #1258c0; --ex-moss: #55608a; --ex-lake: #e4efff; --ex-oat: #fff; --ex-paper: #fff; --ex-clay: #ff7a68; --ex-gold: #ffc933;
+  --ex-ink: #1d2b53; --ex-muted: #55608a; --ex-line: #dde5f3; --ex-display: var(--heading); --ex-body: var(--body);
+  --cv-line: #dde5f3;
+  --page: var(--blue); --page-edge: var(--blue-edge); --page-soft: #e4efff; --page-ink: #1d2b53;
+}
+[data-kielo-page=jobs] { --page: #ff7a68; --page-edge: #d64c3b; --page-soft: #ffe3de; }
+[data-kielo-page=study] { --page: #ffc933; --page-edge: #d99a00; --page-soft: #fff3cf; }
+[data-kielo-page=housing] { --page: #3cc583; --page-edge: #1b8f57; --page-soft: #d9f6e6; }
+[data-kielo-page=explore] { --page: #7450e8; --page-edge: #4f31b5; --page-soft: #ece6ff; --page-ink: #fff; }
+body { background: #fff; font: 600 15px/1.55 var(--body); overflow-x: clip; }
+
+/* Header */
+.job-header, .header, .top, .site-header { background: #fff; border-bottom: 2px solid var(--line); backdrop-filter: none; }
+.mark { background: var(--blue); color: #fff; border-radius: 14px; box-shadow: 0 3px 0 var(--blue-edge); }
+.brand b, .brand strong, .brand-copy b { font: 800 27px/1 var(--heading); letter-spacing: -.3px; color: var(--ink); }
+.brand small, .brand-copy small { letter-spacing: 0; color: var(--muted); }
+:is(.main-nav, .nav, .desktop-nav, .mobile-nav) a { font-size: 15px; font-weight: 800; color: var(--ink-soft); }
+:is(.main-nav, .nav, .desktop-nav) :is(.active, .current) { color: var(--green-dark); }
+:is(.main-nav, .nav) .active::after { height: 4px; background: var(--page); }
+:is(.header-button, .language-select, .mobile-menu-button, .menu, .menu-toggle), .tools select, .header-tools select, .language-picker select { border: 2px solid var(--edge); border-radius: 12px; background: #fff; color: var(--ink); font-weight: 800; }
+
+/* Hero: a full-width color field */
+.hero { position: relative; isolation: isolate; gap: 40px; padding-block: 48px 60px; margin-bottom: 28px; background: var(--page); box-shadow: 0 0 0 100vmax var(--page); clip-path: inset(0 -100vmax); color: var(--page-ink); }
+.hero::after { content: ""; position: absolute; z-index: 3; right: 46%; bottom: 0; width: 158px; aspect-ratio: 288 / 278; background: url("./images/kielo-mascot.svg") center bottom / contain no-repeat; pointer-events: none; }
+.hero h1 { max-width: 620px; margin: 10px 0 14px; color: inherit; font: 800 clamp(42px, 5.6vw, 72px)/.97 var(--heading); letter-spacing: -1.2px; }
+.hero h1 em { color: inherit; font-style: normal; font-weight: 800; }
+.hero-copy { padding-bottom: 72px; }
+.hero-copy > p, .hero-copy > .hero-note, .hero-copy > .note { color: inherit !important; font-size: 17px; line-height: 1.55; }
+.hero-copy > .hero-note, .hero-copy > .note { max-width: 330px; font-size: 14px; }
+.hero :is(.eyebrow, .kicker):not(.hero-art *) { color: inherit; font-size: 15px; font-weight: 800; letter-spacing: 0; text-transform: none; }
+.hero :is(.eyebrow, .kicker) i { width: 12px; height: 12px; background: #fff; }
+.hero-badges > span { border: 0; background: #fff; color: var(--ink); font-size: 14px; font-weight: 800; }
+.hero-badges i { background: #d9f6e6; color: #0f6a3e; }
+.hero-art { border: 8px solid #fff; border-radius: 40px; box-shadow: 0 9px 0 var(--page-edge); }
+[data-kielo-page=jobs] .hero-art { min-height: 350px; }
+.hero-art img { object-position: 52% 40%; }
+.art-stamp, .art-tag, .hero-sticker { border: 0; background: #fff; color: var(--ink); font-family: var(--heading); font-weight: 800; }
+[data-kielo-page=study] .hero-art { background: linear-gradient(#58b7ff, #bfe8ff 62%, #3fbf83 62.3%, #1fa06a); }
+[data-kielo-page=study] .campus { background: #fff; filter: none; }
+[data-kielo-page=study] .campus::before { background: repeating-linear-gradient(90deg, #1769e0 0 29px, #fff 29px 38px); }
+[data-kielo-page=study] .campus::after { background: #ff7a68; }
+[data-kielo-page=housing] .hero-art { background: linear-gradient(#58b7ff, #bfe8ff 57%, #1fa06a 57.3%, #158a5a); }
+.hill { background: #7fd6a4; }
+.sun, .hero-sun { background: #ffc933; box-shadow: 0 0 0 16px #ffdf73; }
+.house { background: #e5483d; border-color: #e5483d; box-shadow: none; }
+.house::before { background: #fff; }
+.house::after { background: #fff; }
+.window { background: #ffe08a; border-color: #fff; }
+.pine-tree { background: #0f7049; }
+[data-kielo-page=explore] .hero-art { background: linear-gradient(#58b7ff, #bfe8ff 57%, #7fd6a4 57.3%, #3fbf83); }
+[data-kielo-page=explore] .hero-art::before { background: #7fd6a4; }
+[data-kielo-page=explore] .hero-art::after { background: #1fa06a; }
+.hero-hill-back { background: #5fcf95; } .hero-hill-front { background: #2bab72; } .hero-lake { background: #3aa5f5; }
+.art-card, .hero-word, .hero-map-panel, .point { border: 0; border-radius: 20px; background: #fff; box-shadow: 0 4px 0 rgba(29, 43, 83, .25); }
+.art-card b, .hero-word b, .point strong { font: 800 26px/1.1 var(--heading); }
+.art-caption, .art-caption strong, .campus-label { font-family: var(--heading); font-weight: 800; }
+
+/* Buttons */
+.btn, .button, .primary-button, .source-actions a.primary-source-link { min-height: 50px; padding: 8px 20px; border: 0; border-radius: 16px; background: var(--blue); color: #fff; font: 800 15px/1.2 var(--body); box-shadow: 0 4px 0 var(--blue-edge); transition: transform .1s, box-shadow .1s; }
+:is(.btn, .button, .primary-button):hover { background: var(--blue); }
+.btn.secondary, .btn.light, .button-secondary, .secondary-button, .btn.secondary:hover, .btn.light:hover, .secondary-button:hover { min-height: 44px; border: 0; border-radius: 14px; background: #fff; color: var(--green-dark); font: 800 15px/1.2 var(--body); box-shadow: inset 0 0 0 2px var(--edge), 0 4px 0 var(--edge); }
+:is(.btn, .button, .primary-button, .secondary-button):active { transform: translateY(4px); box-shadow: none; }
+.hero :is(.btn, .button) { min-height: 56px; padding-inline: 24px; font-size: 16px; }
+.hero :is(.btn, .button-primary):not(.secondary, .light, .button-secondary), .hero :is(.btn, .button-primary):not(.secondary, .light, .button-secondary):hover { background: var(--ink); color: #fff; box-shadow: 0 5px 0 #0b1430; }
+[data-kielo-page=explore] .hero .button-primary, [data-kielo-page=explore] .hero .button-primary:hover { background: var(--sun); color: var(--ink); box-shadow: 0 5px 0 var(--sun-edge); }
+.hero :is(.btn.secondary, .btn.light, .button-secondary) { box-shadow: 0 5px 0 var(--page-edge); }
+.text-button, .small-link, .text-link, .side-link { font-size: 14px; font-weight: 800; color: var(--green-dark); }
+
+/* Headings and labels */
+.section { padding-block: 44px; }
+.section.tint { background: var(--page-soft); }
+[data-kielo-page=housing] .section.tint { box-shadow: 0 0 0 100vmax var(--page-soft); clip-path: inset(0 -100vmax); }
+:is(.kicker, .eyebrow, .section-eyebrow, .fact-label, .source-category-label, .field-card span, .filters-card legend, .selected-region-facts small, .calc-result small, .art-caption small) { letter-spacing: 0; text-transform: none; font-size: 14px; font-weight: 800; }
+:is(.section, .job-guide-section, .directory-section, .tracker-section) > .section-head h2, .section-head h2, .sect-head h2, .section-heading h2, .nature-head h2, .results-heading h2, .directory-heading h2, .tracker-heading h2, .job-guide-section h2 { font: 800 clamp(29px, 3.8vw, 44px)/1.06 var(--heading); letter-spacing: -.5px; color: var(--ink); }
+:is(.section-head, .sect-head, .section-heading, .results-heading, .directory-heading, .tracker-heading) > p, .results-heading p { font-size: 16px; color: var(--muted); }
+
+/* Cards */
+.quick-stats { gap: 16px; }
+:is(.stat, .step, .field-card, .region, .credit-card, .check-item, .choice, .panel, .place, .build, .check, .route, .region-card, .culture-card, .timeline-card, .fact-card, .map-card, .source-card, .side-card, .filters-card, .tracked-job, .directory-source, .guide-market-card, .job-insight-card, .job-city-detail, .budget-panel, .cv-editor, .cv-preview-card, .search-section, .everyday-card, .source-link, .degree-chip-card) { border: 2px solid var(--line); border-radius: 22px; background-color: #fff; box-shadow: 0 5px 0 var(--edge); }
+.tint :is(.step, .field-card, .region, .credit-card, .choice, .panel, .place, .build, .check, .region-card) { border-color: transparent; box-shadow: 0 5px 0 rgba(29, 43, 83, .14); }
+.panel .step { border-radius: 16px; box-shadow: none; background: #f4f8ff; border: 0; }
+:is(.step, .field-card, .region, .credit-card, .choice, .panel, .place, .build, .check, .check-item) { padding: 18px; }
+.panel .step { padding: 12px; }
+:is(.step, .field-card, .credit-card, .choice, .panel, .route, .culture-card, .timeline-card, .source-card, .guide-market-card, .job-insight-card, .tracked-job, .side-card, .no-results) :is(h2, h3), .choice h3, .route strong, .region strong, .place b, .build b, .check b, .check-item b, .region-copy b, .fact-card strong { font-family: var(--heading); font-weight: 800; letter-spacing: 0; color: var(--ink); line-height: 1.15; }
+:is(.choice, .step, .field-card, .timeline-card, .culture-card, .guide-market-card) h3 { font-size: 20px; }
+:is(.region strong, .place b, .build b) { font-size: 19px; }
+.check b, .check-item b, .panel .step b, .region-copy b { font-size: 16px; }
+:is(.stat span, .step p, .route p, .route span:last-child, .field-card p, .region span, .check-item span, .check span, .choice p, .place span, .build span, .panel .step p, .source-copy p, .culture-card p, .timeline-card p, .guide-market-card p, .job-insight-card p, .region-copy span, .region-copy small, .side-card > p, .directory-source small, .source-card p) { font-size: 14px; color: var(--muted); }
+.stat strong { font: 800 32px/1 var(--heading); color: var(--ink); }
+.fact-card strong { font-size: 38px; }
+:is(.quick-stats .stat, .fact-strip .fact-card) { border: 0; background: #fff3cf; box-shadow: 0 5px 0 #ecd58d; }
+:is(.quick-stats .stat, .fact-strip .fact-card):nth-child(2) { background: #d9f6e6; box-shadow: 0 5px 0 #9adbb9; }
+:is(.quick-stats .stat, .fact-strip .fact-card):nth-child(3) { background: #ffe3de; box-shadow: 0 5px 0 #f2b3a9; }
+:is(.quick-stats .stat, .fact-strip .fact-card):nth-child(4) { background: #ece6ff; box-shadow: 0 5px 0 #c5b5f6; }
+:is(.quick-stats .stat span, .fact-strip .fact-card > span) { color: var(--ink-soft); }
+.route[aria-pressed=true], .route:hover, .region-card.is-selected { border-color: var(--blue); background: #e4efff; box-shadow: 0 5px 0 var(--blue); }
+.route-icon, .route .ico, .choice .icon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 18px; background: #fff0c2; color: var(--ink); font-size: 26px; }
+:is(.route, .choice):nth-child(4n+2) :is(.route-icon, .ico, .icon) { background: #ffe3de; }
+:is(.route, .choice):nth-child(4n+3) :is(.route-icon, .ico, .icon) { background: #d9f6e6; }
+:is(.route, .choice):nth-child(4n) :is(.route-icon, .ico, .icon) { background: #ece6ff; }
+.step-num, .num, .region-flag { background: var(--page); color: var(--page-ink); font: 800 17px/1 var(--heading); }
+.step-num { width: 44px; height: 44px; }
+.num { width: 34px; height: 34px; }
+.calc-result, .estimate { border-radius: 22px; background: var(--grape); box-shadow: 0 5px 0 var(--grape-edge); color: #fff; }
+:is(.calc-result, .estimate) :is(small, p, strong, div, span) { color: #fff; }
+:is(.calc-result, .estimate) strong { font: 800 44px/1 var(--heading); }
+.next-step, .source, .region-note, .route-detail, .privacy-banner { border: 0; border-radius: 22px; background: #e4efff; color: var(--ink-soft); font-size: 14px; }
+.next-step { padding: 28px; }
+.next-step h2, .source h3 { font: 800 30px/1.1 var(--heading); color: var(--ink); }
+.fact-note, .yellow, .trust-note, .safety-section { border: 0; border-radius: 18px; background: #fff3cf; color: #5a4a12; font-size: 14px; }
+.tint :is(.fact-note, .yellow, .region-note) { background: #fff; color: var(--ink-soft); }
+.trust-note :is(strong, p, a), .safety-section :is(strong, p, a) { color: #5a4a12; }
+.degree-chip, .filter-chip, .category-pill, .quick-searches button, .source-list a, .source-tag { border: 2px solid var(--edge); border-radius: 13px; background: #fff; color: var(--ink-soft); font-size: 14px; font-weight: 800; }
+.filter-chip, .category-pill, .quick-searches button { min-height: 40px; padding-inline: 14px; }
+.filter-chip.selected, .category-pill.active, .category-pill:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+.chapter-nav { border: 0; border-radius: 22px; background: var(--page-soft); }
+.chapter-nav a { border-radius: 13px; background: #fff; font-weight: 800; }
+:is(.field, .dialog-form, .cv-form) :is(input:not([type=checkbox], [type=radio], [type=file], [type=color]), select, textarea), .input-shell, .search-box, .directory-tools :is(input, select) { border: 2px solid var(--edge); border-radius: 14px; background: #fff; color: var(--ink); }
+.input-shell:focus-within, .search-box:focus-within { border-color: var(--blue); }
+.input-shell :is(input, select), .search-box input { border: 0; background: transparent; color: var(--ink); }
+.field label, .field > label { font-size: 14px; font-weight: 800; color: var(--ink-soft); }
+.search-section { border-color: transparent; background: var(--page-soft); box-shadow: 0 6px 0 #f2b3a9; }
+.dialog { border: 0; border-radius: 28px; }
+.dialog-head h2 { font: 800 26px/1.15 var(--heading); }
+.modal-backdrop { background: rgba(20, 30, 66, .6); backdrop-filter: none; }
+.toast { border: 0; border-radius: 16px; background: var(--ink); color: #fff; }
+.nature-section { background: var(--blue); border-radius: 34px; }
+.nature-section .nature-head h2 { color: #fff; }
+.job-footer, .footer, .site-footer { background: var(--ink) !important; color: #dbe5ff; }
+:is(.job-footer, .footer, .site-footer) :is(a, b, strong, span, small, p) { color: #dbe5ff; }
+
+@media (max-width: 1000px) { .hero::after { right: auto; left: 0; bottom: 0; width: 120px; } .hero-copy { padding-bottom: 0; } }
+@media (min-width: 761px) and (max-width: 1000px) { .hero-copy { padding-bottom: 100px; } }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 26px 40px; }
+  .hero h1 { font-size: clamp(40px, 12vw, 54px); }
+  .hero-copy > p { font-size: 16px; }
+  .hero-art { border-width: 6px; border-radius: 30px; }
+  .hero::after { left: auto; right: -4px; bottom: 8px; width: 104px; }
+  .section { padding-block: 32px; }
+  .stat strong { font-size: 26px; }
+}
+@media (max-width: 480px) { .choice-grid, .place-grid, .build-grid, .check-grid, .field-grid, .checklist, .regions { grid-template-columns: minmax(0, 1fr); } .choice, .step, .field-card, .region { min-height: 0; } }
+
+/* Details that need to win over page styles */
+.field .input-shell :is(input, select):not([type=checkbox], [type=radio], [type=file], [type=color]) { min-height: 40px; border: 0; border-radius: 0; background: transparent; }
+.choice .estimate :is(p, small, strong) { color: #fff; }
+.hero .hero-art .eyebrow { color: var(--muted); font-size: 13px; }
+:is(.job-footer, .footer, .site-footer) a { color: #fff !important; }
+.search-section :is(p, .section-eyebrow, .search-hint, .quick-searches strong) { color: #5d3a35; }
+.nature-section { background: #1258c0; }
+.nature-section .season-detail { background: #fff; color: var(--ink); }
+.season-detail :is(p, small, span) { color: var(--muted); }
+[data-kielo-page=study] .route { grid-template-columns: 56px minmax(0, 1fr); }
+@media (max-width: 760px) {
+  .top-in .tools { margin-left: auto; }
+  .top-in .menu { margin-left: 0; }
+  :is([data-kielo-page=jobs], [data-kielo-page=explore]) .hero::after { display: none; }
+}
+.site-footer .shell span { color: #dbe5ff; }
+.nature-section :is(.nature-head, .season-tabs, article:not(.season-detail)) :is(a, b, small, p, .eyebrow, span) { color: #fff; }
+.season-detail :is(.eyebrow, .season-footnote) { color: var(--muted) !important; }
+.nature-section button :is(b, small) { color: #fff; }

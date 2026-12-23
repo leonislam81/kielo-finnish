@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f7f6ef" />
+  <meta name="theme-color" content="#1769e0" />
   <title>Kielo — Finland, with you</title>
   <meta name="description" content="Learn Finnish and find your way to work, studies, and everyday life in Finland." />
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -12,9 +12,10 @@
   <link rel="preconnect" href="https://opendata.fmi.fi" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./homepage.css?v=station-weather" />
-  <link rel="stylesheet" href="./kielo-navigation.css?v=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./homepage.css?v=play1" />
+  <link rel="stylesheet" href="./kielo-navigation.css?v=play1" />
+  <link rel="stylesheet" href="./playful.css?v=1" />
 </head>
 <body>
   <a class="kielo-skip" href="#home"><span lang="en">Skip to content</span><span lang="fi">Siirry sisältöön</span></a>
@@ -39,6 +40,27 @@
   </header>
 
   <main id="home" tabindex="-1">
+    <section class="hero-band" aria-labelledby="hero-title"><div class="hero shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-mark"></span><span>LEARN · WORK · LIVE · BELONG</span></div>
+        <h1 id="hero-title" data-en="Find your place <em>in Finland.</em>" data-fi="Löydä oma paikkasi <em>Suomessa.</em>">Find your place <em>in Finland.</em></h1>
+        <p class="hero-intro" id="hero-intro" data-en="Learn Finnish. Find your way to work, studies, and everyday life—with guidance in the language you choose." data-fi="Opiskele suomea. Löydä reittisi työhön, opintoihin ja arkeen — omalla valitsemallasi kielellä.">Learn Finnish. Find your way to work, studies, and everyday life—with guidance in the language you choose.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#paths" id="hero-cta" data-en="Choose your path" data-fi="Valitse oma polkusi">Choose your path <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5"/></svg></a><a class="button button-secondary" href="./learn.html" id="hero-secondary" data-en="Start with Finnish" data-fi="Aloita suomesta">Start with Finnish</a></div>
+        <div class="hero-meta"><span class="tiny-people" aria-hidden="true"><i>A</i><i>M</i><i>S</i></span><span>A little Finnish, a little more at home.</span></div>
+      </div>
+      <div class="hero-stage"><img class="hero-mascot" src="./images/kielo-mascot.svg" width="288" height="278" alt="" /><div class="hero-photo">
+        <img src="./images/kielo-cover.webp" srcset="./images/kielo-cover-560.webp 560w, ./images/kielo-cover-840.webp 840w, ./images/kielo-cover.webp 1200w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1200px) 48vw, 580px" width="1200" height="1600" fetchpriority="high" decoding="async" alt="A learner on a bridge beside water on an autumn day in Finland" />
+        <div class="photo-shade"></div>
+        <div class="word-float"><span data-en="Today's word" data-fi="Päivän sana">Today's word</span><strong lang="fi">tervetuloa</strong><small id="word-gloss">welcome · welcome</small></div>
+        <div class="hero-stamp" aria-label="Learn at your own pace"><strong>oma</strong><small>your pace</small></div>
+        <div class="photo-caption"><small>SUOMI · FINLAND</small><strong>A new beginning, at your own pace.</strong></div>
+      </div></div>
+    </div></section>
+
+    <form class="shell search-wrap" role="search">
+      <div class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><label class="sr-only" for="global-search">Search Finnish words, jobs, study, and life in Finland</label><input id="global-search" type="search" placeholder="Search Finnish, jobs, study, life in Finland…" autocomplete="off"/><kbd>Ctrl K</kbd></div>
+    </form>
+
     <section class="now-strip shell" aria-label="Finland local time and weather">
       <div class="now-inner">
         <article class="now-card">
@@ -61,27 +83,6 @@
         <li><a href="#learn"><span lang="en">Daily Finnish</span><span lang="fi">Päivän suomi</span><span lang="bn">Daily Finnish</span></a></li>
       </ul>
     </div></nav>
-
-    <form class="shell search-wrap" role="search">
-      <div class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><label class="sr-only" for="global-search">Search Finnish words, jobs, study, and life in Finland</label><input id="global-search" type="search" placeholder="Search Finnish, jobs, study, life in Finland…" autocomplete="off"/><kbd>Ctrl K</kbd></div>
-    </form>
-
-    <section class="hero shell" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-mark"></span><span>LEARN · WORK · LIVE · BELONG</span></div>
-        <h1 id="hero-title" data-en="Find your place <em>in Finland.</em>" data-fi="Löydä oma paikkasi <em>Suomessa.</em>">Find your place <em>in Finland.</em></h1>
-        <p class="hero-intro" id="hero-intro" data-en="Learn Finnish. Find your way to work, studies, and everyday life—with guidance in the language you choose." data-fi="Opiskele suomea. Löydä reittisi työhön, opintoihin ja arkeen — omalla valitsemallasi kielellä.">Learn Finnish. Find your way to work, studies, and everyday life—with guidance in the language you choose.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#paths" id="hero-cta" data-en="Choose your path" data-fi="Valitse oma polkusi">Choose your path <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5"/></svg></a><a class="button button-secondary" href="./learn.html" id="hero-secondary" data-en="Start with Finnish" data-fi="Aloita suomesta">Start with Finnish</a></div>
-        <div class="hero-meta"><span class="tiny-people" aria-hidden="true"><i>A</i><i>M</i><i>S</i></span><span>A little Finnish, a little more at home.</span></div>
-      </div>
-      <div class="hero-photo">
-        <img src="./images/kielo-cover.webp" srcset="./images/kielo-cover-560.webp 560w, ./images/kielo-cover-840.webp 840w, ./images/kielo-cover.webp 1200w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1200px) 48vw, 580px" width="1200" height="1600" fetchpriority="high" decoding="async" alt="A learner on a bridge beside water on an autumn day in Finland" />
-        <div class="photo-shade"></div>
-        <div class="word-float"><span data-en="Today's word" data-fi="Päivän sana">Today's word</span><strong lang="fi">tervetuloa</strong><small id="word-gloss">welcome · welcome</small></div>
-        <div class="hero-stamp" aria-label="Learn at your own pace"><strong>oma</strong><small>your pace</small></div>
-        <div class="photo-caption"><small>SUOMI · FINLAND</small><strong>A new beginning, at your own pace.</strong></div>
-      </div>
-    </section>
 
     <section class="pathways" id="paths" aria-labelledby="paths-title">
       <div class="shell">

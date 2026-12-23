@@ -8,10 +8,10 @@
   align-items: center;
   gap: .55rem 1rem;
   padding: .65rem .85rem;
-  border: 1px solid #d5e3db;
+  border: 1px solid #d7e0f0;
   border-radius: .9rem;
-  background: #edf4ef;
-  color: #244e41;
+  background: #ecf3ff;
+  color: #173f9d;
 }
 .kielo-jump-inner > span {
   font-size: .875rem;
@@ -32,18 +32,18 @@
   justify-content: center;
   min-height: 2.75rem;
   padding: .45rem .8rem;
-  border: 1px solid #c9ddd0;
+  border: 1px solid #ccd9ee;
   border-radius: .65rem;
-  background: #fffefa;
-  color: #204d3d;
+  background: #ffffff;
+  color: #103ca2;
   font: 650 .875rem/1.25 system-ui, sans-serif;
   text-decoration: none;
   cursor: pointer;
 }
-.kielo-jump :is(a, button):hover { background: #e1efe5; }
+.kielo-jump :is(a, button):hover { background: #e1ecfe; }
 .kielo-jump :is(a, button):focus-visible,
 .kielo-chapters a:focus-visible {
-  outline: 2px solid #256b54;
+  outline: 2px solid #1251e3;
   outline-offset: 2px;
 }
 .kielo-jump-inner span[lang],
@@ -63,7 +63,7 @@ html[lang=fi] .kielo-skip span[lang=fi] { display: inline; }
   padding: .65rem .9rem;
   border-radius: .6rem;
   color: #fff;
-  background: #17483a;
+  background: #0c379a;
   font: 650 .875rem system-ui, sans-serif;
   transform: translateY(-200%);
 }
