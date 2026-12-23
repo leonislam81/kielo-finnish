@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME="kielo-offline-v179";
+const CACHE_NAME="kielo-offline-v180";
 const SCOPE_URL=new URL(self.registration.scope);
 const OFFLINE_PAGE=new URL("index.html",SCOPE_URL).href;
 const PAGE_ALIASES=new Map([
@@ -57,13 +57,13 @@ const ASSET_PATHS=[
   "data/fi-en-frequent.json.gz?v=3",
   "data/finland-regions-2026.geojson",
   "pwa.js?v=2",
-  "neural-speech.js?v=50",
+  "neural-speech.js?v=51",
   "sami-experience.js?v=1",
   "grammar-cases.js?v=1",
   "supertonic-speech.js?v=19",
   "supertonic-helper.js?v=5",
   "app.js?v=95",
-  "redesign.js?v=104",
+  "redesign.js?v=105",
   "finland-design.js",
   "learning-centre-polish.js?v=2",
   "images/kielo-cover-560.webp",

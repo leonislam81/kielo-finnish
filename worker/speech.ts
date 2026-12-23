@@ -1,5 +1,5 @@
 const SITE_ORIGINS = new Set([
-  "https://kielo-finnish.openmoss1.chatgpt.site",
+  "https://kielo-finnish.leonislam810.chatgpt.site",
   "https://leonislam81.github.io",
   "http://localhost:8787",
   "http://127.0.0.1:8787",
