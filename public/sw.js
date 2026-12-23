@@ -112,7 +112,9 @@ self.addEventListener("fetch",event=>{
       const cachedPage=fallback?new URL(fallback,SCOPE_URL).href:request;
       const cache=await caches.open(CACHE_NAME);
       try{
-        const response=await fetch(request);
+        // Check with the server first, so a new release shows on the next visit
+        // instead of waiting for the browser's own ten-minute page cache.
+        const response=await fetch(request,{cache:"no-cache"});
         if(response.ok&&response.type==="basic"){
           await cache.put(cachedPage,response.clone()).catch(()=>{});
         }
