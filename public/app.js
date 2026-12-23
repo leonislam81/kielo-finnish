@@ -307,7 +307,9 @@
     merged.drafts={...(imported.drafts||{}),...(current.drafts||{})};
     merged.conversationComplete={cafe:imported.conversationComplete?.cafe===true||current.conversationComplete?.cafe===true,station:imported.conversationComplete?.station===true||current.conversationComplete?.station===true,market:imported.conversationComplete?.market===true||current.conversationComplete?.market===true,library:imported.conversationComplete?.library===true||current.conversationComplete?.library===true};
     merged.cafeComplete=imported.cafeComplete===true||current.cafeComplete===true||merged.conversationComplete.cafe;
-    for(const key of backupAllowedKeys)if(/Complete$/.test(key))merged[key]=imported[key]===true||current[key]===true;
+    // These keys are not plain flags, or were already combined above.
+    const combinedSeparately=new Set(["finlandTopicsComplete","conversationComplete","cafeComplete","speakingComplete"]);
+    for(const key of backupAllowedKeys)if(/Complete$/.test(key)&&!combinedSeparately.has(key))merged[key]=imported[key]===true||current[key]===true;
     merged.speakingSteps={};merged.speakingComplete={};
     for(const level of backupLevels){merged.speakingSteps[level]=Math.max(imported.speakingSteps?.[level]||0,current.speakingSteps?.[level]||0);merged.speakingComplete[level]=imported.speakingComplete?.[level]===true||current.speakingComplete?.[level]===true}
     return merged;

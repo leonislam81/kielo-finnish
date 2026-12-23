@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME="kielo-offline-v176";
+const CACHE_NAME="kielo-offline-v177";
 const SCOPE_URL=new URL(self.registration.scope);
 const OFFLINE_PAGE=new URL("index.html",SCOPE_URL).href;
 const PAGE_ALIASES=new Map([
@@ -60,7 +60,7 @@ const ASSET_PATHS=[
   "grammar-cases.js?v=1",
   "supertonic-speech.js?v=19",
   "supertonic-helper.js?v=5",
-  "app.js?v=93",
+  "app.js?v=94",
   "redesign.js?v=103",
   "finland-design.js",
   "learning-centre-polish.js?v=2",
@@ -74,8 +74,20 @@ const ASSET_PATHS=[
 const PRECACHE_URLS=ASSET_PATHS.map(path=>new URL(path,SCOPE_URL).href);
 const VERSIONED_ASSETS=new Set(PRECACHE_URLS.filter(url=>new URL(url).searchParams.has("v")));
 
+// Some hosts redirect learn.html to /learn. Browsers refuse a redirected response
+// for a page load, so store a plain copy of any page that was redirected.
+async function precache(){
+  const cache=await caches.open(CACHE_NAME);
+  await cache.addAll(PRECACHE_URLS);
+  await Promise.all(PRECACHE_URLS.map(async url=>{
+    const response=await cache.match(url);
+    if(!response?.redirected)return;
+    await cache.put(url,new Response(await response.blob(),{status:response.status,statusText:response.statusText,headers:response.headers}));
+  }));
+}
+
 self.addEventListener("install",event=>{
-  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(PRECACHE_URLS)).then(()=>self.skipWaiting()));
+  event.waitUntil(precache().then(()=>self.skipWaiting()));
 });
 
 self.addEventListener("activate",event=>{
